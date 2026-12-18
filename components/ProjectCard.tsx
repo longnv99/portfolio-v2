@@ -1,12 +1,18 @@
-import { details, type Project } from '@/lib/content'
+import { coverFor, type Project } from '@/lib/projects'
 import { Arrow } from './Icons'
 
 export function Cover({ project: p }: { project: Project }) {
-  const alt = details[p.slug].art
+  const picture = coverFor(p)
+  const { alt, width, height, src } = picture
   return (
-    <div className={'cover ' + p.slug}>
+    <div
+      className={
+        'cover ' +
+        (p.artwork === 'lake' ? 'lake-art' : p.artwork || (p.thumbnail ? 'custom' : 'fallback'))
+      }
+    >
       <div className="illustration">
-        {p.slug === 'slow-life' ? (
+        {p.artwork === 'lake' ? (
           <div className="lake" role="img" aria-label={alt}>
             <span className="trees" />
             <svg className="lake-jump" viewBox="0 0 44 40" aria-hidden="true">
@@ -26,18 +32,11 @@ export function Cover({ project: p }: { project: Project }) {
           </div>
         ) : (
           <picture>
-            <source type="image/avif" srcSet={'/art/' + p.slug + '.avif'} />
-            <img
-              loading="lazy"
-              fetchPriority="low"
-              width={p.slug === 'nestjs-boilerplate' ? 418 : 439}
-              height={p.slug === 'nestjs-boilerplate' ? 247 : 248}
-              src={'/art/' + p.slug + '.webp'}
-              alt={alt}
-            />
+            {'avif' in picture && <source type="image/avif" srcSet={picture.avif} />}
+            <img loading="lazy" fetchPriority="low" width={width} height={height} src={src} alt={alt} />
           </picture>
         )}
-        {p.slug === 'nestjs-boilerplate' && (
+        {p.artwork === 'server' && (
           <>
             <svg className="lights" aria-hidden="true" viewBox="0 0 418 247" preserveAspectRatio="none">
               {[0, 1, 2].map((row) => (
@@ -57,7 +56,7 @@ export function Cover({ project: p }: { project: Project }) {
             <span className="key-swing" aria-hidden="true" />
           </>
         )}
-        {p.slug === 'cyberpunk-terminal' && <span className="boot" aria-hidden="true" />}
+        {p.artwork === 'terminal' && <span className="boot" aria-hidden="true" />}
         <i aria-hidden="true" />
       </div>
     </div>
@@ -65,7 +64,7 @@ export function Cover({ project: p }: { project: Project }) {
 }
 export function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <a data-project={p.slug} className="card" href={'/work/' + p.slug}>
+    <a data-project={p.slug} data-artwork={p.artwork} className="card" href={'/work/' + p.slug}>
       <div className="card-body">
         <Cover project={p} />
         <h3>

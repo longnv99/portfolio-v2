@@ -11,6 +11,7 @@ import './home.css'
 import './sections.css'
 import './motion.css'
 import './story.css'
+import './workshop.css'
 import { Activity } from '@/components/Activity'
 
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
@@ -39,10 +40,7 @@ var suffix=small?'-sm':medium?'-md':'',format=modern?'.avif':'.webp';
 l.type=modern?'image/avif':'image/webp';
 l.href='/art/hero-'+r.dataset.theme+suffix+format;
 document.head.appendChild(l);
-var lake=l.cloneNode(true);
-lake.href='/art/slow-life'+(r.dataset.theme==='dark'?(medium?'-night-md':'-night'):'')+format;
-lake.fetchPriority='low';
-document.head.appendChild(lake)}
+}
 })()`
 export default function Layout({ children }: { children: React.ReactNode }) {
   for (const font of ['fredoka', 'jakarta', 'mono']) {

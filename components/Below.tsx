@@ -1,6 +1,6 @@
-import { person, mascot, skills, contact, milestones } from '@/lib/content'
+import { person, mascot, skills, toolNotes, contact, milestones } from '@/lib/content'
 import calendar from '@/lib/calendar.json'
-import { Letter, Notebook, Sleepy } from './Drawings'
+import { Letter, Notebook, Sleepy, Toolbox } from './Drawings'
 import { CopyEmail } from './CopyEmail'
 import { Arrow, Github, Paw } from './Icons'
 import { Cat } from './Cat'
@@ -37,11 +37,13 @@ export function Below() {
               </svg>
             </span>
           </h2>
-          <p>{person.bio}</p>
+          {person.about.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
           <details>
             <summary>Who’s the real developer?</summary>
             <p>
-              Meet Bug, my black cat and {mascot.title}. I write the code. He tests it one paw at a time.
+              Bug is my black cat and {mascot.title}. I write the code. He tests it one paw at a time.
             </p>
           </details>
         </div>
@@ -66,9 +68,10 @@ export function Below() {
                   <path
                     pathLength="1"
                     data-draw=""
-                    d="M10 100Q16 78 10 52T10 0"
+                    d="M10 100 C17 76 3 71 10 43 S5 15 10 0"
                     stroke="var(--accent)"
-                    strokeWidth="2"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
                     fill="none"
                   />
                 </svg>
@@ -83,19 +86,34 @@ export function Below() {
           </ol>
         </section>
         <section id="skills">
-          <h2>Snoopy’s toolbox</h2>
+          <div className="tools-heading">
+            <h2>Snoopy’s toolbox</h2>
+            <Toolbox />
+          </div>
           <dl>
             {Object.entries(skills).map(([name, tools]) => (
               <div key={name}>
                 <dt>{name}</dt>
                 <dd>
                   {tools.map((tool) => (
-                    <span key={tool}>{tool}</span>
+                    <button
+                      type="button"
+                      key={tool}
+                      disabled
+                      data-tool={tool}
+                      data-note={toolNotes[tool as keyof typeof toolNotes]}
+                      aria-pressed="false"
+                    >
+                      <span>{tool}</span>
+                    </button>
                   ))}
                 </dd>
               </div>
             ))}
           </dl>
+          <p className="tool-note" role="status">
+            Pick a tool to see where it fits. Use arrow keys to explore.
+          </p>
         </section>
       </div>
       <Crossing />
@@ -109,25 +127,39 @@ export function Below() {
         <figure>
           <div className="trail" aria-hidden="true">
             <div className="chase">
+              <Paw />
+              <Paw />
+              <Paw />
               <Cat />
               <span className="butterfly" />
             </div>
           </div>
-          <div
-            className="calendar"
-            role="img"
-            aria-label="Daily public GitHub contributions. Taller, darker green keys indicate more activity."
-          >
-            {Array.from({ length: 12 }, (_, i) => (
-              <span
-                aria-hidden="true"
-                key={i}
-                style={{ backgroundPosition: (i / 11) * 100 + '% center' }}
-              />
-            ))}
+          <div className="weeks" data-first={calendar.first} data-last={calendar.last}>
+            <div
+              className="calendar"
+              role="img"
+              aria-label="Daily public GitHub contributions. Taller, darker green keys indicate more activity."
+            >
+              {Array.from({ length: 12 }, (_, i) => (
+                <span
+                  aria-hidden="true"
+                  key={i}
+                  style={{ backgroundPosition: (i / 11) * 100 + '% center' }}
+                />
+              ))}
+            </div>
+            <input
+              disabled
+              aria-label="Guide Bug along the contribution weeks"
+              type="range"
+              min="0"
+              max={Math.floor((calendar.days + new Date(calendar.first).getUTCDay() - 1) / 7)}
+              defaultValue="0"
+            />
           </div>
           <figcaption>
-            GitHub contributions · Updated{' '}
+            <span className="week-label">GitHub contributions</span>
+            <span className="sep"> · </span>Updated{' '}
             <time dateTime={calendar.last}>
               {new Date(calendar.last).toLocaleDateString('en-GB', {
                 dateStyle: 'medium',
@@ -140,7 +172,7 @@ export function Below() {
       <Crossing />
       <section id="contact" className="split">
         <div>
-          <h2>Say hello</h2>
+          <h2>Let’s build something</h2>
           <p>{contact}</p>
           <div className="contact-links">
             <div data-island="email" data-email={person.email}>

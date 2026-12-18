@@ -3,6 +3,8 @@
   inset: 0 0 auto;
   pointer-events: none;
   z-index: 2;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 }
 .mini {
   position: absolute;
@@ -14,7 +16,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  touch-action: manipulation;
+  touch-action: pan-y pinch-zoom;
   --turn: 1;
 }
 .mini[hidden] {
@@ -85,7 +87,7 @@
 }
 .mini[data-pose='pet'] .heart,
 .mini[data-pose='puzzled'] .huh,
-.mini[data-react='cyberpunk-terminal'] .huh,
+.mini[data-artwork='terminal'] .huh,
 .mini[data-pose='sleep'] .zzz {
   display: block;
 }
@@ -97,17 +99,17 @@
   left: 62%;
 }
 .mini[data-pose='puzzled'] .face,
-.mini[data-react='cyberpunk-terminal'] .face {
+.mini[data-artwork='terminal'] .face {
   rotate: -18deg;
 }
-.mini[data-react='slow-life'] .face {
+.mini[data-artwork='lake'] .face {
   translate: 0 3px;
   rotate: 10deg;
 }
-.mini[data-react='nestjs-boilerplate'] .face {
+.mini[data-artwork='server'] .face {
   rotate: -8deg;
 }
-.mini[data-react='nestjs-boilerplate'] .cat-eyes {
+.mini[data-artwork='server'] .cat-eyes {
   animation: watch 0.65s 2;
 }
 html[data-docked] .chase {
@@ -183,7 +185,108 @@ html[data-docked] .chase * {
 
 .mini .cat-eyes {
   transform-origin: 42px 22px;
-  animation: cat-blink 4.7s ease-in-out infinite;
+}
+.mini[data-blink] .cat-eyes {
+  animation: blink 0.18s ease-in-out;
+}
+.mini .ear,
+.mini .sleep-ear {
+  animation: none;
+}
+.mini[data-ear] :is(.ear, .sleep-ear) {
+  animation: tiny-flick 0.43s ease-in-out;
+}
+@keyframes tiny-flick {
+  38% {
+    rotate: -16deg;
+  }
+  68% {
+    rotate: 5deg;
+  }
+}
+.mini .upright {
+  transform-origin: 32px 55px;
+}
+.mini[data-gesture='look'] .face {
+  animation: survey 1.65s ease-in-out;
+}
+.mini[data-gesture='curious'] .tail {
+  animation: wave-tail 0.7s ease-in-out 2;
+}
+.mini[data-gesture='curious'] .face {
+  animation: survey 1.45s ease-in-out;
+}
+@keyframes survey {
+  36%,
+  69% {
+    transform: rotate(-13deg) translateY(-3px);
+  }
+}
+.mini[data-gesture='groom'] .feet path:last-child {
+  transform-origin: 43px 44px;
+  animation: wash 2.35s ease-in-out;
+}
+.mini[data-gesture='groom'] .face {
+  animation: lick 2.35s ease-in-out;
+}
+@keyframes wash {
+  18%,
+  82% {
+    transform: translate(5px, -3px) rotate(-100deg);
+  }
+}
+@keyframes lick {
+  25%,
+  52%,
+  78% {
+    transform: translate(1px, 7px) rotate(15deg);
+  }
+  37%,
+  64% {
+    transform: translate(0, 3px) rotate(7deg);
+  }
+}
+.mini[data-gesture='stretch'] .upright {
+  animation: stretch 1.88s ease-in-out;
+}
+.mini[data-gesture='stretch'] .face {
+  animation: bow 1.88s ease-in-out;
+}
+@keyframes stretch {
+  36%,
+  62% {
+    scale: 1.08 0.81;
+  }
+}
+@keyframes bow {
+  33%,
+  64% {
+    transform: translate(1px, 10px) rotate(10deg);
+  }
+}
+.mini[data-gesture='wake'] .upright {
+  animation: wake-up 0.84s var(--ease);
+}
+@keyframes wake-up {
+  0% {
+    scale: 1.1 0.62;
+  }
+  55% {
+    scale: 0.96 1.09;
+  }
+}
+.mini[data-gesture='play'] .upright {
+  animation: pounce 1.15s ease-in-out;
+}
+@keyframes pounce {
+  25%,
+  69% {
+    scale: 1.06 0.87;
+  }
+  48% {
+    translate: 0 -8px;
+    rotate: 5deg;
+  }
 }
 .mini[data-pose='sleep'] .nap {
   transform-origin: 32px 57px;

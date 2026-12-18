@@ -167,14 +167,14 @@ path[data-draw] {
   transition: transform 0.5s var(--ease);
 }
 /* Center the artwork and its moving details as a single uncropped coordinate system. */
-.nestjs-boilerplate .illustration,
-.cyberpunk-terminal .illustration {
+.server .illustration,
+.terminal .illustration {
   height: auto;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
 }
-.cyberpunk-terminal .illustration {
+.terminal .illustration {
   width: 101.6%;
 }
 .illustration picture,
@@ -215,7 +215,7 @@ path[data-draw] {
     transform: skewX(0.95deg) scaleX(1.01);
   }
 }
-.slow-life i {
+.cover.lake-art i {
   border: 1.6px solid #fff8ce;
   border-radius: 50%;
   bottom: 10%;
@@ -311,7 +311,7 @@ path[data-draw] {
     rotate: 1.25deg;
   }
 }
-.cyberpunk-terminal i {
+.terminal i {
   width: 5.6%;
   height: 2.2%;
   background: #25243f;
@@ -407,19 +407,19 @@ path[data-draw] {
 .history li:last-child .time-line {
   display: none;
 }
-dd span {
+dd button {
   transition:
     transform 0.16s,
     box-shadow 0.16s,
     background-color 0.28s;
 }
-dd span:is(:hover, :active) {
+dd button:is(:hover, :active, :focus-visible, [aria-pressed='true']) {
   transform: translateY(3px);
   box-shadow: 0 1px var(--accent);
   background: color-mix(in srgb, var(--paper), var(--accent) 40%);
 }
-dd span:hover + span,
-dd span:has(+ span:hover) {
+dd button:hover + button,
+dd button:has(+ span:hover) {
   transition-delay: 0.07s;
   background: color-mix(in srgb, var(--paper), var(--accent) 25%);
 }
@@ -456,19 +456,6 @@ dd span:has(+ span:hover) {
   from {
     opacity: 0;
     translate: 30px -20px;
-  }
-}
-.letter.entered .flap {
-  animation: open-letter 1.3s 0.25s var(--ease);
-}
-@keyframes open-letter {
-  0%,
-  100% {
-    scale: 1;
-  }
-  40%,
-  66% {
-    scale: 1 -0.55;
   }
 }
 .sleepy.entered .cat .upright {
@@ -556,7 +543,7 @@ html[data-companion] .sleepy .cat.curled .nap {
   }
 }
 
-@media (min-width: 761px) {
+@media (width > 760px) {
   .hero .scene {
     top: 10px;
   }

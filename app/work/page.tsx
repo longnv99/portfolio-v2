@@ -1,3 +1,4 @@
+import { ProjectLinks } from '@/components/ProjectLinks'
 import { projects, archiveCandidates } from '@/lib/content'
 import { Cover } from '@/components/ProjectCard'
 import { Arrow } from '@/components/Icons'
@@ -20,16 +21,7 @@ export default function Work() {
           <div>
             <p className="stack">{p.stack.join(' · ')}</p>
             <p>{p.summary}</p>
-            <div className="resources">
-              <a className="plain" href={p.source}>
-                Source <Arrow />
-              </a>
-              {p.demo && (
-                <a className="plain" href={p.demo}>
-                  {p.demoLabel} <Arrow />
-                </a>
-              )}
-            </div>
+            <ProjectLinks project={p} />
           </div>
         </article>
       ))}

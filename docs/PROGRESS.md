@@ -46,3 +46,41 @@
 - 17 · Theo yêu cầu của chủ dự án, đưa bản sửa đóng gói Vercel lên nhánh main của longnv99/portfolio-v2. Bản sửa gồm bước tối ưu HTML sau next build, kiểm thử các tệp prerender và tài liệu. Phần tích hợp GitHub của Vercel sẽ xử lý lần build trên máy chủ.
 
 - 18 · Sau khi push afa4d58, Vercel bật adapter tích hợp và tạo Build Output v3. Đã tái hiện thiếu .next/server/app/index.html, chuyển bộ tối ưu sang đọc HTML và ghi bundle trong cây .next/output khi có cấu hình v3. Đã kiểm tra đầu ra ở cả hai chế độ, bổ sung kiểm thử cho các gói JavaScript và trang lỗi. Tiếp tục theo dõi build tự động của bản sửa.
+
+### 19 · Visual Polish 01 — lưới và chữ
+- Đã đo production 1b65a1e trước khi sửa, ba lần mỗi cấu hình. Trung vị desktop/mobile Performance 100/99, LCP 490/2261 ms, TBT 0/4,5 ms, CLS 0. JS 82.980 B. Không thay dependency.
+- app/{base,home,story,sections}.css dùng khoảng (710,1000] và lề liên tục, giới hạn cỡ chữ bằng clamp. Đã xem ảnh tests/polish.mjs trước/sau tại năm khổ trong artifacts/polish/{before,layout}.
+- tests/layout.mjs bổ sung kiểm tra dải 755–769, các chiều rộng 320–2560 và mô phỏng reflow. Đã qua các điểm kiểm tra va chạm ở tám kích thước trên dev. Header và kiểm tra production được đối chiếu lại ở bước cuối. Zoom trình duyệt thật chưa thử.
+- Tiếp theo dự kiến 8–12 phút cho bốn cảnh và các tương tác.
+
+### 20 · Visual Polish 02 — xưởng vẽ và tương tác
+- design/workshop.png, scripts/{art,workshop}.mjs, public/art, components/{Drawings,Cat,Below,Activity,CopyEmail}, app/{layout,sections,story,motion,workshop}, lib/{content,entrance,workshop}, design/content.seed.json. Bốn lát AVIF/WebP dùng chung nền trong suốt, lá, bút, giấy, tem, bánh răng, màn hình và mèo có lớp riêng. Phím công nghệ phản hồi chạm, focus và phím mũi tên. Thêm thanh chọn tuần và phản hồi khi sao chép thành công.
+- scripts/contributions.mjs kiểm tra lịch, làm mới 370 ngày từ GitHub với 17 ngày có hoạt động, thay đổi một mức so với bản đầu. Mẫu docs/workflows/contributions.yml chưa kích hoạt. Không có token client.
+- Đã chạy typecheck, build, tests/polish.mjs scenes và tests/workshop.mjs production. Ảnh so sánh đạt cả hai theme với hai tùy chọn motion. Đã chỉnh trán mèo và vị trí phong bì sau khi xem ảnh. Lượt header dev trùng lúc Fast Refresh lỗi tại 320 dark, đang chạy lại ở production. Cần xử lý việc Bug xuất hiện hai lần cạnh thư trong lúc bàn giao cảnh.
+- Dự kiến 5–8 phút cho hành vi Mini Bug.
+
+### 21 · Visual Polish 03 — tính cách và đường đi
+- lib/{behaviour,paths}.ts và components/mini.css dùng lại tuyến đi, bộ hẹn giờ và tư thế sẵn có. Thêm mức ưu tiên và hồi chiêu cho tò mò, liếm chân, vươn vai, chơi, nhìn, thức dậy. Chớp mắt 3–8 s, giật tai 5–14 s, đi ít hơn, giữ giấc ngủ 24,5 s. Vuốt ngang có tim, cuộn dọc do trình duyệt xử lý. app/workshop.css chỉ cho một Bug nghịch thư tại một thời điểm.
+- tests/geometry.mjs, tests/personality.mjs và story đều đạt. Đã xem các frame 1440 và 390 trong artifacts/polish/bug. Kiểm tra phóng to qua CDP và xoay viewport. Header production của giai đoạn trước đạt cả tám cấu hình, không tái hiện lỗi ở dev. Chưa kiểm thử máy cảm ứng vật lý.
+- Tiếp theo dự kiến 3–5 phút cho chuyển theme, trạng thái hover, focus và xem lại các chuyển động.
+
+### 22 · Visual Polish 04 — chuyển động, theme và phản hồi
+- app/{layout,motion,workshop}, components/Controls.tsx, lib/{behaviour,entrance}.ts thêm chuyển màu chữ/nền, xoay icon, phản hồi tiêu đề, mũi tên và liên kết khi focus. Gộp listener xóa độ nghiêng và chỉ preload hình Hero ở đầu trang. Không thay chế độ motion luôn bật.
+- Build production, tests/{theme,personality,polish,network}.mjs đạt. Quan sát được 6 và 17 màu nền trung gian trên desktop/mobile trong lượt này, hộp tên không đổi, chỉ tải đúng một Hero. Đã xem ảnh trong artifacts/polish/{motion,theme}. Chạy lại toàn bộ motion trên bản cuối.
+- Tiếp theo dự kiến 6–10 phút để viết case study có nguồn và đưa ảnh thật vào trang dự án.
+
+### 23 · Visual Polish 05 — nội dung và trang dự án
+- Đã đọc README và source ở cả ba repo. Cập nhật About bằng tiếng Anh, case study, gallery tùy dữ liệu, Previous/Next và CTA trong design/content.seed.json, app/work, app/sections.css, components/{Below,ProjectCard,ProjectLinks}, lib/{content,projects,entrance}. Ba WebP preview trong public/art là ảnh chụp demo, không có ảnh giả cho backend.
+- Typecheck và tests/polish.mjs content đạt năm chiều rộng × hai theme. Ảnh toàn trang chụp sớm có khoảng trống do lazy load, đã sửa script cuộn tới gallery và chờ decode. Kiểm tra chi tiết bổ sung bằng tests/projects.mjs. Chưa gán vai trò hay kết quả định lượng khi không có nguồn.
+- Dự kiến 5–7 phút cho kiểm tra schema và build với fixture.
+
+### 24 · Visual Polish 06 — model và build tĩnh
+- lib/{projects,content}, app/{page,work}, components/{ProjectCard,ProjectLinks,mini.css}, lib/behaviour.ts, package.json và tests/{layout,project-data,projects}.mjs. Schema kiểm tra khóa, URL, ảnh và trường tùy chọn, tách artwork khỏi slug, giới hạn ba featured. README, docs/{PROJECTS,MOTION,ASSETS} hướng dẫn vận hành.
+- Đã đọc scripts/static-pages.mjs, scripts/client.tsx, scripts/optimize-pages.mjs và next.config.ts. Không thêm vùng hydrate. Lint, typecheck và kiểm tra model đạt. Chạy build có bốn featured trong bản sao riêng, static kiểm tra các trang, projects xác nhận thứ tự, ảnh dự phòng, điều hướng và keyboard ở 320, 768, 1440. Đã khôi phục file dữ liệu ba dự án của bản sao. Không thêm fixture vào repo.
+- Còn phải đo lại tốc độ. Trình duyệt đã nạp một số ảnh lazy quá sớm. Dự kiến 8–12 phút cho tối ưu, build, kiểm thử tổng thể và báo cáo.
+
+### 25 · Visual Polish 07 — nghiệm thu local
+- components/Activity.tsx, app/{workshop,home}.css, tests/{layout,network,calendar}.mjs và docs/QA.md. Đã giới hạn tải sớm tranh phụ bằng IntersectionObserver, chừa chỗ theo tỉ lệ, sửa lề Toolbox để không khuất dưới header và căn dòng nghề nghiệp trên tablet. Xem lại screenshot và kiểm tra cả 30 cặp trước/sau trong artifacts/polish/index.html.
+- Đạt lint, typecheck, build, start, test, story, header, motion, scenes, network, review, measure, interactions, polish, static, calendar. Đã kiểm tra lại CSS cuối bằng 152 cấu hình và 208 vị trí Mini Bug, không tràn hoặc va chạm trong mẫu. Builder Vercel tại máy tạo Build Output v3, các JS có SHA-256 trùng bản Next mặc định. Chưa chạy workflow hay deploy.
+- Media reduce và no-preference vẫn có nhiều frame khác nhau, kể cả khi giả lập CPU yếu. Lighthouse trung vị desktop 100, mobile 97, LCP 0,58 s và 2,43 s, CLS 0. Mobile có một lượt 2,64 s. JS 83,1 KiB. Xem docs/QA.md cho giới hạn trình duyệt, khả năng tiếp cận, thiết bị giả lập và dung lượng.
+- Không còn giai đoạn lập trình trong đề xuất. Nếu chuẩn bị phát hành, nên dành thêm 15–30 phút cho thao tác trên điện thoại thật. Không commit, push hoặc deploy.

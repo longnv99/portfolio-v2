@@ -1,0 +1,510 @@
+/* Small paintings share the same transparent edges in daylight and at night. */
+.vignette {
+  position: relative;
+  isolation: isolate;
+}
+.vignette picture,
+.vignette img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+[data-theme='dark'] .vignette picture {
+  filter: saturate(0.9) brightness(0.93);
+}
+.vignette .cat,
+.desk .leaves,
+.desk .corner,
+.pencil,
+.gear,
+.envelope,
+.flap,
+.delivered {
+  position: absolute;
+}
+.notebook {
+  width: min(100%, 430px);
+  margin: auto;
+  padding-top: 0;
+  aspect-ratio: 1.35;
+}
+.desk {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+}
+.notebook .cat {
+  width: 41%;
+  left: 37%;
+  top: 1%;
+  transform: scaleX(-1);
+}
+.notebook .tail,
+.letter .tail,
+.chase .tail {
+  transform-origin: 19px 45px;
+  animation: wave-tail 4.9s ease-in-out infinite;
+}
+.cat .ear {
+  transform-origin: 30px 16px;
+  animation: ear-twitch 9.1s 2s ease-in-out infinite;
+}
+.cat .sleep-ear {
+  transform-origin: 53px 36px;
+  animation: ear-twitch 13.1s infinite;
+}
+@keyframes ear-twitch {
+  86%,
+  91%,
+  95% {
+    rotate: 0deg;
+  }
+  89%,
+  93% {
+    rotate: -13deg;
+  }
+}
+@keyframes wave-tail {
+  42% {
+    rotate: 6deg;
+  }
+  70% {
+    rotate: -8deg;
+  }
+}
+.desk .pages {
+  clip-path: polygon(0 37%, 33% 36%, 41% 0, 100% 0, 100% 100%, 0 100%);
+}
+.desk .leaves {
+  inset: 0;
+  clip-path: polygon(0 0, 41% 0, 33% 37%, 0 38%);
+  transform-origin: 18% 37%;
+  animation: leaf-wind 5.8s ease-in-out infinite alternate;
+}
+@keyframes leaf-wind {
+  to {
+    rotate: 2.5deg;
+    transform: skewX(1.4deg);
+  }
+}
+.desk .corner {
+  inset: 0;
+  clip-path: polygon(68% 68%, 89% 62%, 91% 74%, 80% 73%);
+  transform-origin: 71% 71%;
+  animation: page-tip 8.5s infinite;
+}
+@keyframes page-tip {
+  0%,
+  67%,
+  82%,
+  100% {
+    rotate: 0deg;
+  }
+  74% {
+    rotate: -3deg;
+  }
+}
+.pencil {
+  width: 31%;
+  right: 2%;
+  bottom: 15%;
+  rotate: -24deg;
+  filter: drop-shadow(1px 3px 1px #7d461859);
+  animation: roll-pencil 12.3s ease-in-out infinite;
+}
+@keyframes roll-pencil {
+  0%,
+  48%,
+  72%,
+  100% {
+    translate: 0;
+  }
+  55%,
+  64% {
+    translate: 1% 15%;
+  }
+}
+.glint {
+  position: absolute;
+  top: 11%;
+  right: 9%;
+  width: 6%;
+  aspect-ratio: 0.84;
+  background: #f5b34b;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 62% 59%, 50% 100%, 36% 60%, 0 50%, 37% 39%);
+  animation: gleam 3.2s ease-in-out infinite;
+}
+@keyframes gleam {
+  50% {
+    scale: 0.64;
+    rotate: 15deg;
+  }
+}
+.history li:first-child > svg:not(.time-line) {
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.history li:first-child strong::after {
+  content: '';
+  display: inline-block;
+  width: 0.48em;
+  height: 0.48em;
+  background: var(--accent);
+  border-radius: 50%;
+  margin: 0 0 0.12em 0.55em;
+  animation: gleam 3.7s infinite;
+}
+.tools-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tool-art {
+  width: clamp(90px, 10cqw, 142px);
+  flex: none;
+  margin-block: -1.6% -5%;
+}
+.gear {
+  width: 26%;
+  left: 1%;
+  bottom: 5%;
+  animation: ratchet 7s ease-in-out infinite;
+}
+@keyframes ratchet {
+  0%,
+  68% {
+    rotate: 0deg;
+  }
+  75%,
+  85% {
+    rotate: 27deg;
+  }
+  100% {
+    rotate: 45deg;
+  }
+}
+#skills:has(button:is(:hover, :focus-visible)) .gear {
+  transform: rotate(48deg);
+}
+.gear {
+  transition: transform 0.35s var(--ease);
+}
+.history .tool-note {
+  color: var(--green);
+  min-height: 3em;
+  max-width: 42ch;
+  font-size: 15px;
+}
+html:not([data-theme]) :is(.tool-note, .weeks input) {
+  display: none;
+}
+#skills button:disabled {
+  cursor: default;
+  color: inherit;
+}
+#skills button {
+  min-height: 38px;
+}
+@media (pointer: coarse) {
+  #skills button {
+    min-height: 44px;
+  }
+}
+@container (710px < width <= 1050px) {
+  .tools-heading h2 {
+    font-size: clamp(24px, 3.25cqw, 32px);
+  }
+}
+@media (max-width: 420px) {
+  .tool-art {
+    width: 22%;
+  }
+  .tools-heading {
+    gap: 6px;
+  }
+  .tools-heading h2 {
+    font-size: clamp(24px, 7cqw, 30px);
+  }
+}
+#github figure {
+  position: relative;
+}
+.weeks {
+  position: relative;
+  isolation: isolate;
+}
+.weeks input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  margin: 0;
+}
+.weeks:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+.weeks::before {
+  position: absolute;
+  content: '';
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--weeks, 53));
+  border-radius: 5px;
+  outline: 2px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+#github figure.guided .weeks::before {
+  translate: var(--column) 0;
+  opacity: 1;
+}
+#github figure.guided .chase {
+  animation: none;
+  width: 62px;
+  transform: translateX(clamp(0px, calc(var(--spot) - 32px), 100cqw - 62px));
+}
+.chase > svg:not(.cat) {
+  position: absolute;
+  bottom: 3px;
+  left: -22px;
+  width: 13px;
+  color: var(--accent);
+  animation: trail-print 1.8s 0.3s infinite;
+  rotate: 68deg;
+}
+.chase > svg:nth-child(2) {
+  left: -44px;
+  bottom: 11px;
+  animation-delay: 0.64s;
+}
+.chase > svg:nth-child(3) {
+  left: -66px;
+  animation-delay: 0.98s;
+}
+.trail {
+  overflow: clip;
+  overflow-clip-margin: 3px;
+}
+@keyframes trail-print {
+  0%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.9;
+  }
+}
+.guided .chase :is(.cat, .feet path),
+.guided .chase > svg:not(.cat) {
+  animation-play-state: paused;
+}
+.letter {
+  width: min(58%, 230px);
+  transform: rotate(-6deg);
+  margin-left: 10%;
+}
+.envelope {
+  inset: 0;
+  clip-path: polygon(0 32%, 48% 63%, 100% 32%, 100% 100%, 0 100%);
+}
+.flap {
+  inset: 26% 17% 23%;
+  border: 1.6px solid #83593e;
+  border-radius: 6% 6% 0 0;
+  background: repeating-linear-gradient(transparent 0 19%, #a77e5138 19% 20%), #fff6db;
+  rotate: 3deg;
+  animation: letter-lift 6.1s ease-in-out infinite;
+  transition: transform 0.42s var(--ease);
+}
+.flap svg {
+  position: absolute;
+  width: 20%;
+  right: 6%;
+  top: 6%;
+  color: #d56246;
+  rotate: 12deg;
+}
+@keyframes letter-lift {
+  50% {
+    translate: 0 -6%;
+  }
+}
+#contact:is(:hover, :focus-within) .flap {
+  transform: translateY(-22%);
+}
+.letter .cat {
+  width: 56%;
+  top: 25%;
+  left: -41%;
+  z-index: -1;
+}
+.letter .cat-eyes {
+  animation: cat-blink 6.4s infinite;
+  transform-origin: 43px 21px;
+}
+.letter .face {
+  animation: peek 5.4s infinite;
+  transform-origin: 40px 31px;
+}
+.delivered {
+  width: 22%;
+  top: 0;
+  right: 0;
+  opacity: 0;
+}
+#contact:has([data-success]) .delivered {
+  animation: stamped 0.44s var(--ease) both;
+}
+#contact:has([data-success]) .smile {
+  display: block;
+}
+#contact:has([data-success]) .cat-eyes {
+  display: none;
+}
+#contact:has([data-success]) .letter .cat {
+  animation: cheer 0.52s ease-in-out;
+}
+@keyframes stamped {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -22deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 6deg;
+  }
+}
+@keyframes cheer {
+  50% {
+    translate: 0 -12%;
+    rotate: -6deg;
+  }
+}
+.sleepy {
+  width: 152px;
+  height: 88px;
+}
+.sleepy picture {
+  width: 82%;
+  margin-left: auto;
+}
+.sleepy .cat {
+  width: 48%;
+  bottom: 1%;
+  left: 0;
+}
+.sleepy i {
+  position: absolute;
+  inset: 16% 35% 58% 44%;
+  border-radius: 16%;
+  background: #6afcc832;
+  animation: glow-crt 4.5s infinite;
+}
+@keyframes glow-crt {
+  50% {
+    opacity: 0.36;
+  }
+}
+.sleepy span {
+  position: absolute;
+  top: 12%;
+  left: 4%;
+  font: 600 15px var(--display);
+  color: var(--green);
+}
+@media (max-width: 760px) {
+  .notebook {
+    max-width: 340px;
+  }
+  .letter {
+    max-width: 165px;
+    margin-left: 18%;
+  }
+  .sleepy {
+    width: 118px;
+    height: 70px;
+  }
+}
+@media (max-width: 380px) {
+  footer strong {
+    font-size: 16px;
+  }
+  .sleepy {
+    width: 100px;
+    height: 62px;
+  }
+}
+html[data-quality='low'] :is(.corner, .glint, .chase > svg:not(.cat)) {
+  display: none;
+}
+html[data-quality='balanced'] :is(.gear, .pencil, .glint) {
+  animation-duration: 15s;
+}
+html[data-quality='low'] .vignette picture {
+  filter: none;
+}
+
+.week-label {
+  display: inline-block;
+  min-width: 20ch;
+}
+@media (max-width: 540px) {
+  .week-label {
+    display: block;
+  }
+  .history .tool-note {
+    min-height: 4.5em;
+  }
+}
+@media (max-width: 380px) {
+  footer strong {
+    max-width: 7em;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 760px) {
+  .mail-stop {
+    margin-right: -36px;
+  }
+}
+
+.letter .cat {
+  transition: opacity 0.32s;
+}
+html[data-docked] .letter .cat {
+  opacity: 0;
+}
+html[data-docked] .letter .cat * {
+  animation-play-state: paused;
+}
+.guided .butterfly {
+  display: none;
+}
+
+.desk,
+.tool-art {
+  aspect-ratio: 3/2;
+}
+.letter {
+  aspect-ratio: 9/8;
+}
+html[data-theme] .vignette:not([data-painted]) picture {
+  display: none;
+}
+#github figcaption time {
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  #github figcaption .sep {
+    display: none;
+  }
+}

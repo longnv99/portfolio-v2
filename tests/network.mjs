@@ -72,10 +72,11 @@ for (const [width, height, dpr, system, choice] of [
     system,
     transfer: sum(entries),
     js: sum(js),
+    images: sum(entries.filter((e) => e.path.startsWith('/art/'))),
     hero: sum(heroes),
     companion: sum(js.filter((e) => e.path.includes('/MiniBug-'))),
   }
-  assert(stats.transfer < 1500000 && stats.js <= 200 * 1024)
+  assert(stats.transfer <= 400 * 1024 && stats.js <= 100 * 1024)
   assert(stats.companion > 0 && stats.companion <= 30 * 1024)
   assert(stats.hero <= (width < 500 ? 250 : 450) * 1024)
   const delays = []

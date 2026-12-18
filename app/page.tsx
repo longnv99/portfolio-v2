@@ -1,4 +1,4 @@
-import { person, projects } from '@/lib/content'
+import { person, featuredProjects } from '@/lib/content'
 import { Arrow, Github, Paw } from '@/components/Icons'
 import { HeroArt } from '@/components/HeroArt'
 import { ProjectCard } from '@/components/ProjectCard'
@@ -74,7 +74,7 @@ export default function Home() {
           </a>
         </div>
         <div className="cards">
-          {projects.map((p) => (
+          {featuredProjects.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>

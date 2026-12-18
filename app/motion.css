@@ -208,7 +208,7 @@ html[data-theme='dark'] .paint.night {
 .card:is(:hover, :focus-visible) .cover i {
   position: absolute;
 }
-.card:is(:hover, :focus-visible) .slow-life i {
+.card:is(:hover, :focus-visible) .cover.lake-art i {
   border: 2px solid #fff8ce;
   border-radius: 50%;
   bottom: 9%;
@@ -217,7 +217,7 @@ html[data-theme='dark'] .paint.night {
   height: 5%;
   animation: ripple 1.65s infinite;
 }
-.card:is(:hover, :focus-visible) .nestjs-boilerplate i {
+.card:is(:hover, :focus-visible) .server i {
   width: 2%;
   aspect-ratio: 1;
   border-radius: 100%;
@@ -227,7 +227,7 @@ html[data-theme='dark'] .paint.night {
   left: 59%;
   animation: twinkle 0.93s infinite;
 }
-.card:is(:hover, :focus-visible) .cyberpunk-terminal i {
+.card:is(:hover, :focus-visible) .terminal i {
   width: 5.4%;
   height: 2.3%;
   background: #191b36;
@@ -252,7 +252,7 @@ html[data-theme='dark'] .paint.night {
 }
 .chase {
   left: 0;
-  animation: chase 15s linear infinite;
+  animation: chase 20s ease-in-out infinite;
 }
 .chase .cat,
 .mini[data-pose='walk'] .cat {
@@ -280,13 +280,21 @@ html[data-theme='dark'] .paint.night {
   3% {
     transform: translateX(0) scaleX(1);
   }
-  46%,
+  18%,
+  27% {
+    transform: translateX(calc(43cqw - 44px)) scaleX(1);
+  }
+  43%,
   48% {
     transform: translateX(calc(100cqw - 108px)) scaleX(1);
   }
   49%,
   52% {
     transform: translateX(calc(100cqw - 108px)) scaleX(-1);
+  }
+  68%,
+  76% {
+    transform: translateX(calc(58cqw - 62px)) scaleX(-1);
   }
   95%,
   98% {
@@ -301,13 +309,6 @@ html[data-theme='dark'] .paint.night {
     translate: 0 -3px;
     rotate: 2deg;
   }
-}
-.flap {
-  transform-origin: 50% 23px;
-  transition: transform 0.5s;
-}
-#contact:is(:hover, :focus-within) .flap {
-  transform: scaleY(-0.5);
 }
 .sleepy .cat {
   transform-origin: bottom center;
@@ -445,4 +446,76 @@ html[data-quality='low'] .chase {
 }
 html:is([data-quality='balanced'], [data-quality='low']) .enter:hover {
   box-shadow: none;
+}
+
+/* Keep transitions on paint properties and small interactive surfaces. */
+html {
+  transition:
+    background-color 0.28s ease,
+    color 0.24s ease;
+}
+:is(
+  .id,
+  .stack,
+  .address,
+  .feedback,
+  .tool-note,
+  dt,
+  .history strong,
+  figcaption,
+  nav a,
+  .card h3,
+  .project-link h2,
+  summary
+) {
+  transition: color 0.2s ease;
+}
+.theme :is(.moon, .sun) {
+  transform-origin: center;
+  transition:
+    opacity 0.2s ease,
+    rotate 0.26s var(--ease);
+}
+.moon {
+  rotate: calc(var(--night) * -42deg);
+}
+.sun {
+  rotate: calc(var(--day) * 45deg);
+}
+.theme,
+.plain,
+.primary,
+.plain svg,
+.primary svg {
+  transition:
+    transform 0.19s var(--ease),
+    color 0.2s,
+    background-color 0.24s;
+}
+.theme:is(:hover, :focus-visible) {
+  transform: rotate(9deg) scale(1.03);
+}
+:is(.plain, .primary):active,
+.theme:active {
+  transform: translateY(2px);
+}
+.plain:is(:hover, :focus-visible) svg.arrow,
+.resources a:is(:hover, :focus-visible) svg.arrow {
+  transform: translate(2px, -2px);
+}
+.actions .primary:is(:hover, :focus-visible) svg {
+  transform: translateY(3px);
+}
+.plain:is(:hover, :focus-visible) svg:first-child:not(.arrow) {
+  transform: rotate(-7deg);
+}
+.card:is(:hover, :focus-visible) h3,
+.project-link:is(:hover, :focus-visible) h2 {
+  color: var(--green);
+}
+:is(.card, .project-link):focus-visible .illustration {
+  transform: scale(1.02);
+}
+.vignette picture {
+  transition: filter 0.26s;
 }

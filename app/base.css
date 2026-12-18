@@ -30,7 +30,11 @@
   --night: 0;
   --display: Fredoka, sans-serif;
   --mono: Jet, monospace;
-  --edge: clamp(20px, 3.65vw, 56px);
+  --edge: clamp(24px, min(3.65vw, 10vw - 52px), 56px);
+  --body-size: clamp(1rem, 0.88rem + 0.38vw, 1.25rem);
+  --nav-size: clamp(1rem, 0.85rem + 0.55vw, 1.25rem);
+  --meta-size: clamp(0.875rem, 1.32cqw, 1.08rem);
+  --heading-size: clamp(2rem, 3.5cqw, 3rem);
   color-scheme: light;
 }
 html[data-theme='dark'] {
@@ -172,7 +176,7 @@ nav {
   color: var(--accent);
 }
 .nav-wrap {
-  font-size: clamp(18px, 1.5vw, 22px);
+  font-size: var(--nav-size);
   font-weight: 600;
   gap: clamp(16px, 1.8vw, 26px);
 }

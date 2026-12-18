@@ -24,14 +24,14 @@ Hai tranh sáng tối có các mặt nạ riêng trên khung 844 × 530. `app/mo
 | PopIn | Keycap đi theo hàng lệch 95 ms, từng phím cách 70 ms, vượt nhẹ đến 1,025 rồi trở về 1. |
 | TextReveal | Lời mời liên hệ và tiêu đề trang dự án hiện theo vùng cắt nhỏ. |
 
-Thời lượng mặc định 570 ms, đường cong cubic-bezier(0.22, 1, 0.36, 1). Hover chuột nâng thẻ 5 px và nghiêng tối đa 1,8°. Vùng bấm không nghiêng. Mặt hồ, cây, cá, LED, chìa khóa và terminal hoạt động khi thẻ hiện. My journey hiển thị Ekotek ở trên cùng và TTC Solution dưới cùng. Khi danh sách vào viewport, revealJourney duyệt ngược các mốc, đưa từng dấu chân và nội dung đi lên cách nhau 95 ms. Nét SVG khởi đầu từ dưới và nối lên mốc tiếp theo. HTML vẫn theo thứ tự mới nhất trước. Toolbox có bảy nhóm phím và hiệu ứng lan màu mint. Dải GitHub dùng dữ liệu lưu cục bộ. Bướm bay vào trước màn rượt đuổi. Phong thư mở nắp, Bug ghé qua rồi chuyển sang cảnh ngáp, cuộn tròn và ngủ cạnh bàn phím.
+Thời lượng mặc định 570 ms, đường cong cubic-bezier(0.22, 1, 0.36, 1). Hover chuột nâng thẻ 5 px và nghiêng tối đa 1,8°. Vùng bấm không nghiêng. Mặt hồ, cây, cá, LED, chìa khóa và terminal hoạt động khi thẻ hiện. My journey hiển thị Ekotek ở trên cùng và TTC Solution dưới cùng. Khi danh sách vào viewport, revealJourney duyệt ngược các mốc, đưa từng dấu chân và nội dung đi lên cách nhau 95 ms. Nét SVG khởi đầu từ dưới và nối lên mốc tiếp theo. HTML vẫn theo thứ tự mới nhất trước. Toolbox có bảy nhóm phím và hiệu ứng lan màu mint. Dải GitHub dùng dữ liệu lưu cục bộ. Bướm bay vào trước màn rượt đuổi. Lá thư nhô ra khỏi phong bì, Bug ghé qua rồi chuyển sang cảnh ngáp, cuộn tròn và ngủ cạnh bàn phím.
 
 ## Mini Bug
 
 `components/Activity.tsx` tải component sau sự kiện load khi gần đường phân cách đầu tiên. `lib/paths.ts` đo các đoạn trống trong hệ tọa độ trang, trừ khoảng trống cho header, mép màn hình và hộp bấm 48 px. ResizeObserver cập nhật khi bố cục đổi. `lib/behaviour.ts` giữ một nút duy nhất. Thay đổi pose qua data attribute và CSS. Đi bộ dùng Web Animations API trên trục ngang và quay đầu trước khi đổi hướng. Mỗi chuyển động có đích nằm trọn trên cùng đoạn trống.
 
 - Đến Work, dấu chân xuất hiện và Bug tiến ra. Khi cuộn, dừng đuổi bắt và chờ khoảng 155 ms cho section ổn định. Hành vi phụ thuộc `data-section`. Gần About, GitHub hoặc footer, nhường chỗ cho nhân vật tại đó. Khi Mini Bug đang hiện, các mèo minh họa đứng yên.
-- Desktop có điểm đến sau 8–15 giây, đi theo chuột có giới hạn, dừng khi người xem tiến lại gần hoặc focus. Mobile không đuổi ngón tay. Chạm và bàn phím dùng cùng lệnh vuốt. Một lần tạo tim trong 820 ms, ba lần trong 1,5 giây tạo dấu hỏi. Khi ngủ sau 24,5 giây nghỉ, Bug vẫn thở. Không đặt lịch đi dạo khi ngủ.
+- Sau 19,5–35,5 giây, Bug có thể đổi chỗ khi còn thức. Trên desktop, Bug đi theo chuột có giới hạn, dừng khi người xem tiến lại gần hoặc focus. Mobile không đuổi ngón tay. Chạm và bàn phím dùng cùng lệnh vuốt. Một lần tạo tim trong 820 ms, ba lần trong 1,5 giây tạo dấu hỏi. Khi ngủ sau 24,5 giây nghỉ, Bug vẫn thở. Không đặt lịch đi dạo khi ngủ.
 - Hệ thống vẫn được kích hoạt khi tạm nhường chỗ cho menu, cảnh khác, tab ẩn, phóng to bằng cử chỉ hoặc khi không có khoảng trống an toàn. Khi trở lại, kiểm tra điểm đỗ trước khi hiện. Khi không có chỗ, ưu tiên khả năng đọc và bấm liên kết.
 
 ## Điều hướng
@@ -57,3 +57,12 @@ IntersectionObserver, vị trí section được đo sẵn và ResizeObserver gi
 ## Giới hạn tiếp cận
 
 Theo yêu cầu, chuyển động kéo dài ngay cả khi người xem đã chọn giảm chuyển động ở cấp hệ điều hành. Điều này có thể gây mất tập trung hoặc khó chịu cho người nhạy cảm với chuyển động. Trang không có điều khiển dừng hoặc ẩn nên vẫn có rủi ro về khả năng tiếp cận. Không dùng chớp toàn màn hình, âm thanh tự phát, hiệu ứng camera mạnh hoặc ép cuộn. Người dùng vẫn có thể đọc và dùng bàn phím trong khi hoạt ảnh chạy. Điểm kiểm tra tự động không xác nhận tuân thủ WCAG. Trình duyệt có thể hạn chế, bỏ frame hoặc ngừng tác vụ khi tiết kiệm pin, tab nền hay thiếu tài nguyên.
+
+
+## Thêm chuyển động
+
+1. Gắn lớp vẽ vào component server. Dùng transform-origin theo tọa độ SVG hoặc theo phần trăm hộp đã có tỉ lệ. Giữ nội dung hiện ngay cả khi không có JS. Đăng ký vùng với observer của components/Activity.tsx để data-visible dừng CSS ngoài màn hình. Các chi tiết giấy, lá, bút và hộp dụng cụ nằm trong app/workshop.css.
+2. Nếu có chuyển cảnh một lần, thêm selector vào presets trong lib/entrance.ts. Đặt hiệu ứng trên phần tử con riêng để tránh ghi đè transform môi trường. Kiểm tra với npm.cmd run story và npm.cmd run motion. Mức low được giảm lớp phụ, không tắt chuyển động nhân vật và nước.
+3. Với Mini Bug, thêm tên và bộ thời lượng, hồi chiêu, ưu tiên theo mili giây và mức số vào gestures trong lib/behaviour.ts. Gọi act trong personality hoặc từ một sự kiện có AbortSignal. Chỉ chạy khi đứng yên. Khi hết thời gian, rest đưa Bug về tư thế nghỉ. Click, đi, ngủ và đổi vùng được phép ngắt cử chỉ. Dùng selector data-gesture trong components/mini.css. Không tạo vòng lặp vẽ thứ hai.
+4. Nếu thêm nơi đỗ, đo hàng trống trong lib/paths.ts. Giữ vùng bấm 48 px, chừa lề an toàn và khoảng hở khi có thanh điều hướng. Khi thu phóng bằng pinch, Mini Bug nhường chỗ cho nội dung và trở lại khi tỉ lệ trở về 1. Hero, sổ tay, lịch và footer có Bug riêng theo cảnh. Chạy node tests/personality.mjs, node tests/layout.mjs và npm.cmd run scenes.
+5. lib/workshop.ts gắn sự kiện cho các phím công cụ và bộ chọn tuần. Dùng phím mũi tên, Home, End để chuyển lựa chọn, Enter hoặc Space để kích hoạt công cụ, Escape để bỏ chọn. Vạch trên lịch chỉ đánh dấu tuần đang xem và không thay đổi mức đóng góp.

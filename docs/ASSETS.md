@@ -24,3 +24,20 @@ Fredoka Variable, Plus Jakarta Sans Variable và JetBrains Mono Medium từ các
 - Bốn công việc ở My journey và phần bổ sung cho Toolbox do chủ portfolio cung cấp trực tiếp. Xem `milestones` và `skills` trong [dữ liệu nội dung](../design/content.seed.json). Thời điểm bắt đầu tại Ekoios chỉ ghi năm 2022.
 - [Slow Life](https://github.com/longnv99/slow-life-farm), [NestJS Boilerplate](https://github.com/longnv99/boilerplate-nestjs) và [Cyberpunk Terminal](https://github.com/longnv99/vibe-code-ui-cyberpunk) cho tính năng và cách xây dựng. Liên kết demo lấy từ seed.
 - [Movie App](https://github.com/longnv99/reactjs-movie-app) và [Shop – Frica](https://github.com/longnv99/reactjs-web-ecommerce) có README công khai. Không có CV mới trong đầu vào.
+
+
+## Bốn cảnh bổ sung
+
+Dùng ImageGen tích hợp tạo một atlas RGBA tại [design/workshop.png](../design/workshop.png). `node scripts/workshop.mjs` trích bốn cặp AVIF/WebP có tên notebook, toolbox, mail, computer trong [public/art](../public/art). Khi thay atlas, giữ kích thước 1536 × 1024 hoặc chỉnh vùng cắt cùng clip-path của từng lớp. components/Drawings.tsx đặt các chi tiết SVG độc lập. Bug dùng chung components/Cat.tsx. Ảnh gallery chụp trực tiếp, có [nguồn riêng](PROJECTS.md).
+
+<details>
+<summary>Prompt tạo atlas</summary>
+
+```text
+Use case: illustration-story. Create a single transparent landscape 3:2 sprite atlas for a cozy hand drawn portfolio. Exactly four isolated spot vignettes, evenly centered in a precise invisible two by two grid. Keep a clear transparent gutter along both horizontal and vertical center lines. Absolutely no overlaps or cropped edges. Each scene is about 41% canvas width, with a generous margin on every side, on alpha transparency. Match this art direction: beautifully detailed 1990s Japanese picture book watercolor with warm dark sepia uneven ink contour, tactile grain, colored pencil shading, cream highlights, mint green, terracotta, apricot and deep charcoal, warm soft sunlight from upper left. Eye level slightly from above. No frames or panels. No characters, animals, people, text, typography, letters, watermarks or logos. No background, floor or desk, only delicate small painted contact shadows.
+UPPER LEFT: open, wide cream sketchbook with mint binding, pages almost horizontal, a loosely drawn miniature vintage computer sketch on one page and a paw doodle and scribbles on the other. A single little terracotta pot with green leaves just to the far left behind the book. Mint ribbon bookmark. Leave space immediately above the book for layering a character later. No pencil.
+UPPER RIGHT: open mint green vintage metal toolbox with brass latch, filled with a few chunky screwdriver handles, wrench, gear wheel and coiled dark cable and two loose computer keycaps beside it.
+LOWER LEFT: a large, simple warm orange open envelope tilted very slightly, seen from the front, triangular flap up BEHIND, empty for sliding a letter into later. A deep coral wax seal on front embossed with a tiny cream paw print. No other objects.
+LOWER RIGHT: a cute chunky retro beige CRT computer with rounded corners, amber power LED, tiny glowing mint command prompt on a dark green screen, small chunky keyboard with mint keys and a single orange key, coiled computer cable. Nothing else.
+```
+</details>

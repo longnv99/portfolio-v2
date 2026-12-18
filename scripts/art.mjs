@@ -82,3 +82,4 @@ for (const [name, source, left, top, w, h] of [
     .webp({ quality: name.startsWith('slow-life-night') ? 81 : 88, smartSubsample: true, effort: 6 })
     .toFile('public/art/' + name + '.webp')
 }
+await import('./workshop.mjs')

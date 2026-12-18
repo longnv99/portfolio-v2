@@ -2,6 +2,7 @@ main.shell {
   container-type: inline-size;
 }
 .hero {
+  --name-size: clamp(76px, 10.9cqw, 148px);
   display: grid;
   grid-template-columns: 38.2% 61.8%;
   align-items: center;
@@ -15,9 +16,10 @@ main.shell {
 }
 .id,
 .stack {
-  font: 500 1.46cqw/1.3 var(--mono);
+  font: 500 var(--meta-size)/1.4 var(--mono);
 }
 .id {
+  font-size: clamp(12px, 1.46cqw, 20px);
   color: var(--green);
   text-transform: uppercase;
   white-space: nowrap;
@@ -44,7 +46,7 @@ main.shell {
 }
 .name {
   display: block;
-  font-size: 10.9cqw;
+  font-size: var(--name-size);
   line-height: 0.9;
   letter-spacing: -0.009em;
   margin-left: -0.04em;
@@ -337,9 +339,10 @@ h2 {
   bottom: -0.12em;
 }
 .section-head .plain {
-  font-size: 1.68cqw;
+  font-size: clamp(16px, 1.68cqw, 21px);
 }
 .cards {
+  --title-size: clamp(24px, 2.38cqw, 32px);
   display: grid;
   grid-template-columns: 1.04fr 1fr 1.04fr;
   gap: 1.5cqw;
@@ -377,8 +380,9 @@ h2 {
   justify-content: space-between;
   gap: 0.25em;
   align-items: center;
-  margin: 0.78cqw 0.18em 0.2em;
-  font-size: 2.38cqw;
+  margin: max(10px, 0.78cqw) 0.18em 0.2em;
+  font-size: var(--title-size);
+  overflow-wrap: anywhere;
   font-weight: 670;
 }
 .card h3 svg {
@@ -388,13 +392,12 @@ h2 {
   margin-inline: 0.28em;
   color: var(--soft);
 }
-@container (min-width:711px) and (max-width:1000px) {
+/* The shell often lands between two whole CSS pixels, especially at zoom. */
+@container (710px < width <= 1000px) {
   .hero {
     padding-block: 2cqw 3cqw;
   }
-  .pitch {
-    font-size: 2.4cqw;
-  }
+
   .actions {
     font-size: 2cqw;
     gap: 1.2cqw;
@@ -415,11 +418,23 @@ h2 {
     width: 100%;
   }
   .card h3 {
-    font-size: 3.3cqw;
+    font-size: clamp(24px, 3.3cqw, 32px);
+  }
+}
+@container (710px < width <= 815px) {
+  .hero .id {
+    letter-spacing: -0.005em;
+  }
+  .id span:first-child {
+    margin-inline: 0;
+  }
+  .id i {
+    margin-left: 0.48em;
   }
 }
 @container (max-width:710px) {
   .hero {
+    --name-size: clamp(60px, 22.5cqw, 100px);
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -429,27 +444,26 @@ h2 {
     padding: 3.5cqw 0 0 1.8cqw;
   }
   .id {
-    font-size: 3.57cqw;
+    font-size: clamp(12px, 3.57cqw, 16px);
     letter-spacing: 0.02em;
   }
   .hero h1 {
-    font-size: 9.1cqw;
+    font-size: min(9.1cqw, 40px);
     margin: 1.42cqw 0 1.4cqw;
   }
   .name {
-    font-size: 22.5cqw;
     transform: translateY(-0.055em) scaleY(0.92);
   }
   .pitch {
-    font-size: 5.37cqw;
+    font-size: clamp(16px, 5.37cqw, 24px);
     line-height: 1.13;
     letter-spacing: 0.013em;
     font-weight: 510;
   }
   .actions {
     margin: 3.62cqw 0 0;
-    gap: 6.35cqw;
-    font-size: 4.62cqw;
+    gap: min(6.35cqw, 28px);
+    font-size: min(4.62cqw, 20px);
   }
   .primary {
     padding: 0.44em 0.96em 0.5em;
@@ -465,7 +479,7 @@ h2 {
     inset: -3px 0;
   }
   .scene {
-    width: min(107%, 100vw);
+    width: min(107%, 100vw, 600px);
     margin: 0.35cqw 0 0;
     align-self: center;
     flex-shrink: 0;
@@ -487,10 +501,10 @@ h2 {
     padding: 4.3cqw 0.2cqw 2.9cqw;
   }
   .section-head h2 {
-    font-size: 8.4cqw;
+    font-size: clamp(26px, 8.4cqw, 40px);
   }
   .section-head .plain {
-    font-size: max(12px, 3.7cqw);
+    font-size: clamp(12px, 3.7cqw, 18px);
   }
   .cards {
     grid-template-columns: 1fr;
@@ -501,11 +515,11 @@ h2 {
     border-radius: 3.4cqw;
   }
   .card h3 {
-    font-size: 6.55cqw;
+    font-size: clamp(21px, 6.55cqw, 30px);
     margin: 2cqw 0.04em 1.2cqw;
   }
   .stack {
-    font-size: max(12px, 3.8cqw);
+    font-size: clamp(12px, 3.8cqw, 17px);
     margin-left: 0.1em;
   }
   .lake {
@@ -515,46 +529,16 @@ h2 {
 @container (max-width:346px) {
   .id {
     white-space: normal;
-    font-size: 4cqw;
+    font-size: max(12px, 4cqw);
   }
   .id .role {
     display: block;
   }
   .pitch {
-    font-size: 5.45cqw;
+    font-size: max(16px, 5.45cqw);
   }
   .actions {
     gap: 4cqw;
     font-size: 4.9cqw;
-  }
-}
-@container (min-width:485px) and (max-width:710px) {
-  .intro {
-    padding-top: 3cqw;
-  }
-  .id {
-    font-size: 2.8cqw;
-  }
-  .name {
-    font-size: 18cqw;
-  }
-  .hero h1 {
-    font-size: 7cqw;
-  }
-  .pitch {
-    font-size: 4.15cqw;
-  }
-  .actions {
-    font-size: 3.6cqw;
-    margin-top: 3.2cqw;
-  }
-  .scene {
-    width: 96%;
-  }
-  .section-head h2 {
-    font-size: 6.5cqw;
-  }
-  .section-head .plain {
-    font-size: 3.1cqw;
   }
 }

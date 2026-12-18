@@ -59,13 +59,13 @@ export function observeEntrances() {
   }
   const presets: [string, Entrance][] = [
     [
-      '#work .section-head, #github .section-head, .history h2,.library h2, .detail .split section',
+      '#work .section-head, #github .section-head, .history h2,.library h2, .case-notes section,.gallery h2,.adjacent',
       'FadeUp',
     ],
     ['.about>div', 'SlideRight'],
     ['.about figure', 'SlideLeft'],
     ['#contact>div:first-child,.feature>div:first-child,.library h1', 'TextReveal'],
-    ['.letter,.feature figure,.library article', 'ScaleIn'],
+    ['.tool-art,.letter,.feature figure,.gallery figure,.library article', 'ScaleIn'],
     ['.about figcaption,.resources,footer>div:last-child', 'FadeIn'],
   ]
   const watched = new Map<Element, Entrance | null>()
@@ -103,7 +103,7 @@ export function observeEntrances() {
           staggerChildren(el, 'p, details, .contact-links', 'FadeUp')
         if (el.matches('#skills dl>div')) {
           const delay = rowIndex++ * 95
-          el.querySelectorAll('dd span').forEach((key, i) => play(key, 'PopIn', delay + i * 70, 490))
+          el.querySelectorAll('dd button').forEach((key, i) => play(key, 'PopIn', delay + i * 70, 490))
         }
         if (el.matches('.calendar')) staggerChildren(el, ':scope > span', 'ScaleIn', 64)
         el.querySelectorAll('path[data-draw]').forEach((path) => play(path, 'DrawPath', 120, 700))
@@ -121,9 +121,11 @@ export function observeEntrances() {
   document.addEventListener('visibilitychange', visibility, { signal: control.signal })
   // Only modify the illustrated surface. The link and its hit area stay put.
   const fine = matchMedia('(hover:hover) and (pointer:fine)')
+  const clearTilt = new Set<() => void>()
   document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
     let rect: DOMRect | undefined
     const clear = () => {
+      clearTilt.delete(clear)
       rect = undefined
       card.style.removeProperty('--rx')
       card.style.removeProperty('--ry')
@@ -138,6 +140,7 @@ export function observeEntrances() {
           document.documentElement.dataset.quality === 'low'
         )
           return
+        clearTilt.add(clear)
         rect ??= card.getBoundingClientRect()
         const tilt = (v: number) => Math.min(1.8, Math.max(-1.8, v * 3.6)) + 'deg'
         card.style.setProperty('--ry', tilt((e.clientX - rect.x) / rect.width - 0.5))
@@ -146,7 +149,10 @@ export function observeEntrances() {
       { signal: control.signal },
     )
     card.addEventListener('pointerleave', clear, { signal: control.signal })
-    window.addEventListener('scroll', clear, { passive: true, signal: control.signal })
+  })
+  window.addEventListener('scroll', () => clearTilt.forEach((clear) => clear()), {
+    passive: true,
+    signal: control.signal,
   })
   return () => {
     observer.disconnect()

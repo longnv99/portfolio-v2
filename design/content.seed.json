@@ -8,7 +8,12 @@
     "github": "https://github.com/longnv99",
     "email": "litlong99@gmail.com",
     "intro": "I build web apps, backend services and tiny 3D worlds.",
-    "bio": "I’m Long, also known as Snoopy. I’m a software engineer based in Hanoi, Vietnam. I work on web applications, backend services and small 3D worlds you can explore in a browser."
+    "bio": "I’m Long, a software engineer in Hanoi. I build web apps, backend services and interactive 3D worlds.",
+    "about": [
+      "I’m Long, but you can call me Snoopy. I’m a software engineer based in Hanoi, Vietnam.",
+      "I build web apps and backend services. My work also spans blockchain products, desktop apps and mini apps for Telegram and LINE.",
+      "After hours, I build tiny 3D worlds, automate repetitive tasks and occasionally debug my cat. His name is Bug."
+    ]
   },
   "mascot": {
     "name": "Bug",
@@ -19,64 +24,170 @@
   },
   "milestones": [
     {
-      "period":"Jul 2024 – Present",
-      "company":"Ekotek",
-      "role":"Software Developer",
-      "text":"I build blockchain products, desktop apps, and mini apps for Telegram and LINE."
+      "period": "Jul 2024 – Present",
+      "company": "Ekotek",
+      "role": "Software Developer",
+      "text": "I build blockchain products, desktop apps, and mini apps for Telegram and LINE."
     },
     {
-      "period":"Oct 2023 – Jun 2024",
-      "company":"React Plus Group",
-      "role":"Software Developer",
-      "text":"I used React and Vue to build fintech apps with AI-powered analytics."
+      "period": "Oct 2023 – Jun 2024",
+      "company": "React Plus Group",
+      "role": "Software Developer",
+      "text": "I used React and Vue to build fintech apps with AI-powered analytics."
     },
     {
-      "period":"2022 – Sep 2023",
-      "company":"Ekoios",
-      "role":"Frontend Developer",
-      "text":"I moved into frontend development, building interfaces for blockchain apps."
+      "period": "2022 – Sep 2023",
+      "company": "Ekoios",
+      "role": "Frontend Developer",
+      "text": "I moved into frontend development, building interfaces for blockchain apps."
     },
     {
-      "period":"2021",
-      "company":"TTC Solution",
-      "role":"Android Developer Intern",
-      "text":"I got my start building Android apps in Java and Kotlin."
+      "period": "2021",
+      "company": "TTC Solution",
+      "role": "Android Developer Intern",
+      "text": "I got my start building Android apps in Java and Kotlin."
     }
   ],
   "projects": [
     {
-      "slug":"slow-life","title":"Slow Life","subtitle":"Lakeside Farm Retreat",
-      "summary":"Grow crops, tend to the animals and fish from a quiet pier in a first-person browser game.",
-      "stack":["React","TypeScript","Three.js"],
-      "source":"https://github.com/longnv99/slow-life-farm",
-      "demo":"https://slow-life-farm-brown.vercel.app/","demoLabel":"Play now"
+      "slug": "slow-life",
+      "title": "Slow Life",
+      "subtitle": "Lakeside Farm Retreat",
+      "summary": "Grow crops, tend to the animals and fish from a quiet pier in a first-person browser game.",
+      "stack": ["React", "TypeScript", "Three.js"],
+      "source": "https://github.com/longnv99/slow-life-farm",
+      "demo": "https://slow-life-farm-brown.vercel.app/",
+      "demoLabel": "Play now",
+      "category": "Browser game",
+      "featured": true,
+      "order": 10,
+      "artwork": "lake",
+      "additionalTools": ["React Three Fiber", "Vite"],
+      "description": "Start on the porch, follow the hydrangeas to the pier or take a detour through the garden. The farm runs in your browser with a local save, so you can come back without creating an account.",
+      "features": [
+        "Prepare soil, plant seeds and water your crops. Weather affects how they grow.",
+        "Cast a line, wait for a bite and manage the tension as you reel in a fish.",
+        "Use a mouse and keyboard, or move with a touch joystick and swipe to look around."
+      ],
+      "challenge": "Picking a single garden plot is easy with a mouse. On a touchscreen, a small shift in your thumb can move the reticle onto the next plot.",
+      "decisions": [
+        "The picker gives touch a wider aiming angle and slightly favors the previous target. A line-of-sight check keeps objects behind walls out of reach.",
+        "Repeated geometry shares instanced meshes. Individual pieces can keep their own positions and colors without needing a separate mesh for every detail."
+      ],
+      "gallery": [
+        {
+          "src": "/art/preview-farm.webp",
+          "width": 1152,
+          "height": 720,
+          "alt": "At night, paths lined with hydrangeas lead from a porch to a lamp-lit fishing pier.",
+          "caption": "The first-person view from the porch. The six slots along the bottom hold the farm tools."
+        }
+      ]
     },
     {
-      "slug":"nestjs-boilerplate","title":"NestJS Boilerplate",
-      "summary":"A NestJS starter with MongoDB repositories, JWT authentication and role-based access control.",
-      "stack":["NestJS","MongoDB","JWT"],"additionalTools":["Passport.js"],
-      "source":"https://github.com/longnv99/boilerplate-nestjs"
+      "slug": "nestjs-boilerplate",
+      "title": "NestJS Boilerplate",
+      "summary": "A NestJS starter with MongoDB repositories, JWT authentication and role-based access control.",
+      "stack": ["NestJS", "MongoDB", "JWT"],
+      "additionalTools": ["Mongoose", "Passport.js"],
+      "source": "https://github.com/longnv99/boilerplate-nestjs",
+      "category": "Backend starter",
+      "featured": true,
+      "order": 20,
+      "artwork": "server",
+      "description": "A starting point for a Node.js API. Follow a request from sign-in to a protected endpoint, then see how a service reads and writes MongoDB documents.",
+      "features": [
+        "Register a user or sign in with an email address and password.",
+        "Issue separate access and refresh tokens.",
+        "Restrict routes by role and reuse repository methods across collections."
+      ],
+      "challenge": "An endpoint needs to know who made a request and whether they can perform the action. Repeating those checks inside each controller makes the rules hard to follow.",
+      "decisions": [
+        "Passport strategies handle credentials and tokens. A dedicated role guard checks the roles required by a route. The authentication service stores a hash of the refresh token.",
+        "A shared repository handles common Mongoose queries, including both soft and permanent deletion. Services can call these operations without rebuilding the query for every collection."
+      ]
     },
     {
-      "slug":"cyberpunk-terminal","title":"Cyberpunk Terminal",
-      "summary":"A responsive web terminal with CRT scanlines, neon accents and interactive navigation.",
-      "stack":["HTML","CSS","JavaScript"],
-      "source":"https://github.com/longnv99/vibe-code-ui-cyberpunk",
-      "demo":"https://vibe-code-ui-cyberpunk.vercel.app/","demoLabel":"Live demo"
+      "slug": "cyberpunk-terminal",
+      "title": "Cyberpunk Terminal",
+      "summary": "A responsive web terminal with CRT scanlines, neon accents and interactive navigation.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "source": "https://github.com/longnv99/vibe-code-ui-cyberpunk",
+      "demo": "https://vibe-code-ui-cyberpunk.vercel.app/",
+      "demoLabel": "Live demo",
+      "category": "Interface experiment",
+      "featured": true,
+      "order": 30,
+      "artwork": "terminal",
+      "description": "A small browser experiment with a glowing CRT display. Four views share a navigation bar, from the opening terminal to a stream of simulated data.",
+      "features": [
+        "Switch between Home, Systems, Data and Matrix without reloading the page.",
+        "Toggle a system and read the time-stamped response in the log.",
+        "Watch the graph draw a simulated signal in the Data view."
+      ],
+      "challenge": "The interface needs room for graphs and logs on a wide monitor, while still keeping each control within reach on a phone.",
+      "decisions": [
+        "CSS Grid fits panels to the available space and switches to one column on narrow screens. Scanlines and neon effects sit in the styling layer.",
+        "JavaScript switches the active section and appends each toggle event to the log. The chart uses generated samples, so it works without a live data service."
+      ],
+      "gallery": [
+        {
+          "src": "/art/preview-systems.webp",
+          "width": 1152,
+          "height": 720,
+          "alt": "Four green and blue system switches above a terminal log.",
+          "caption": "Systems pairs each switch with a running log."
+        },
+        {
+          "src": "/art/preview-data.webp",
+          "width": 1152,
+          "height": 720,
+          "alt": "A violet waveform in a neon-framed panel.",
+          "caption": "The Data view plots a simulated signal."
+        }
+      ]
     }
   ],
   "archiveCandidates": [
-    {"title":"Movie App","source":"https://github.com/longnv99/reactjs-movie-app"},
-    {"title":"Shop – Frica","source":"https://github.com/longnv99/reactjs-web-ecommerce"}
+    {
+      "title": "Movie App",
+      "source": "https://github.com/longnv99/reactjs-movie-app"
+    },
+    {
+      "title": "Shop – Frica",
+      "source": "https://github.com/longnv99/reactjs-web-ecommerce"
+    }
   ],
   "skills": {
-    "Web":["TypeScript","React","Next.js","Vue"],
-    "Backend":["Node.js","NestJS","Express"],
-    "Database":["MongoDB","MySQL"],
-    "Desktop App":["C#","Avalonia"],
-    "3D":["Three.js","React Three Fiber"],
-    "Tools":["Git","Vite","Docker"],
-    "AI Agents":["Claude","Codex","GLM (Z.ai)","MiniMax"]
+    "Web": ["TypeScript", "React", "Next.js", "Vue"],
+    "Backend": ["Node.js", "NestJS", "Express"],
+    "Database": ["MongoDB", "MySQL"],
+    "Desktop App": ["C#", "Avalonia"],
+    "3D": ["Three.js", "React Three Fiber"],
+    "Tools": ["Git", "Vite", "Docker"],
+    "AI Agents": ["Claude", "Codex", "GLM (Z.ai)", "MiniMax"]
   },
-  "contact": "Want to talk about a project or swap notes on browser games? I’d love to hear from you."
+  "contact": "Want to talk about a project or swap notes on browser games? I’d love to hear from you.",
+  "toolNotes": {
+    "TypeScript": "Static types for web apps and backend services.",
+    "React": "Component-based interfaces for the web.",
+    "Next.js": "React pages with server rendering and static output.",
+    "Vue": "Reactive interfaces, including my work on fintech apps.",
+    "Node.js": "JavaScript services and command-line tools.",
+    "NestJS": "Backend modules, guards and dependency injection.",
+    "Express": "HTTP routes and middleware in Node.js.",
+    "MongoDB": "Document storage for projects like NestJS Boilerplate.",
+    "MySQL": "Relational data and SQL queries.",
+    "C#": "Typed application logic on .NET.",
+    "Avalonia": "Cross-platform desktop interfaces in C#.",
+    "Three.js": "Cameras, lighting and geometry in the browser.",
+    "React Three Fiber": "Building Three.js scenes with React components.",
+    "Git": "Tracking changes and collaborating on code.",
+    "Vite": "Local development and production builds for web apps.",
+    "Docker": "Reproducible environments for services.",
+    "Claude": "An AI assistant for reasoning about code.",
+    "Codex": "A coding agent for editing and testing software.",
+    "GLM (Z.ai)": "Z.ai’s family of models for coding tasks.",
+    "MiniMax": "AI assistance for programming and automation."
+  }
 }

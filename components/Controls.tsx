@@ -64,7 +64,7 @@ export function Navigation() {
     }
     const resize = () => setOpen(false)
     system.addEventListener('change', sync)
-    const wide = matchMedia('(min-width: 761px)')
+    const wide = matchMedia('(width > 760px)')
     wide.addEventListener('change', resize)
     return () => {
       system.removeEventListener('change', sync)

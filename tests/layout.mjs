@@ -1,10 +1,68 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 const base = process.env.BASE_URL || 'http://127.0.0.1:3000/'
 const b = await chromium.launch()
 const p = await b.newPage({ viewport: { width: 1366, height: 768 } })
 await p.goto(base)
 await p.evaluate(() => document.fonts.ready)
+const widths = [
+  320,
+  360,
+  375,
+  390,
+  414,
+  426,
+  480,
+  524,
+  525,
+  600,
+  711,
+  ...Array.from({ length: 15 }, (_, i) => 755 + i),
+  820,
+  912,
+  1024,
+  1080,
+  1280,
+  1366,
+  1440,
+  1536,
+  1920,
+  2560,
+]
+for (const colorScheme of ['dark', 'light']) {
+  await p.emulateMedia({ colorScheme })
+  let previous = 1
+  for (const width of widths) {
+    await p.setViewportSize({ width, height: 880 })
+    const { cols, shell, title, tech, overflow, identity, artwork } = await p.evaluate(() => {
+      const el = (s) => document.querySelector(s)
+      const font = (s) => parseFloat(getComputedStyle(el(s)).fontSize)
+      return {
+        shell: el('main').getBoundingClientRect().width,
+        cols: getComputedStyle(el('.cards')).gridTemplateColumns.split(' ').length,
+        title: font('.card h3'),
+        tech: font('.card .stack'),
+        identity: el('.id').scrollWidth - el('.id').clientWidth,
+        artwork: el('.tool-art').getBoundingClientRect().top - el('#skills').getBoundingClientRect().top,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      }
+    })
+    const label = colorScheme + ' ' + width + 'px (' + shell + ')'
+    assert.equal(overflow, 0, label)
+    assert(identity <= 1, label + ' name and role exceed the intro column')
+    assert(artwork >= -12, label + ' toolbox under the sticky header')
+    assert.equal(cols, shell <= 710 ? 1 : shell <= 1000 ? 2 : 3, label)
+    assert(cols >= previous, label + ' regressed to fewer columns')
+    previous = cols
+    assert(title >= 21 && title <= 32 && tech >= (width >= 480 ? 14 : 12), label + ' typography')
+  }
+}
+for (const factor of [1.25, 1.5, 2]) {
+  await p.setViewportSize({ width: Math.floor(1366 / factor), height: Math.floor(768 / factor) })
+  assert(await p.evaluate(() => document.documentElement.scrollWidth === innerWidth))
+}
+await p.setViewportSize({ width: 1366, height: 768 })
 const cd = await p.context().newCDPSession(p)
 await cd.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
 assert.equal(await p.evaluate(() => visualViewport.scale), 2)
@@ -57,13 +115,13 @@ for (const [width, height] of [
 }
 for (const path of [
   'work',
-  'work/slow-life',
-  'work/nestjs-boilerplate',
-  'work/cyberpunk-terminal',
+  ...JSON.parse(await readFile('design/content.seed.json', 'utf8')).projects.map(
+    (p) => 'work/' + p.slug,
+  ),
   'unknown',
 ]) {
   await p.goto(base + path)
-  for (const width of [320, 390, 768, 1024, 1448]) {
+  for (const width of widths) {
     await p.setViewportSize({ width, height: 780 })
     assert.equal(
       await p.evaluate(() => document.documentElement.scrollWidth),

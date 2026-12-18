@@ -11,14 +11,20 @@ export function readMap() {
   const lanes: Lane[] = []
   const work = rect('#work .section-head')
   const narrow = work.width <= 710
-  const pad = 8
+  const bounds = getComputedStyle(element('.companion'))
+  const pad = Math.max(8, parseFloat(bounds.paddingLeft), parseFloat(bounds.paddingRight))
   const inset = parseFloat(getComputedStyle(element('main')).scrollMarginTop)
   function add(id: string, left: number, right: number, center: number) {
     left = Math.max(pad, left)
     right = Math.min(document.documentElement.clientWidth - pad, right) - size
     if (right >= left) lanes.push({ id, left, right, y: scrollY + center - size / 2 })
   }
-  add('work', rect('#selected').right + 5, rect('#work .plain').left - 5, rect('#work').top + work.height / 2)
+  add(
+    'work',
+    rect('#selected').right + 5,
+    rect('#work .plain').left - 5,
+    rect('#work').top + work.height / 2,
+  )
   const cards = document.querySelectorAll<HTMLElement>('.card')
   for (let i = 1; i < cards.length; i++) {
     const prev = cards[i - 1].getBoundingClientRect(),
@@ -43,6 +49,7 @@ export function readMap() {
   )
   return {
     narrow,
+    safeBottom: parseFloat(bounds.paddingBottom),
     lanes,
     inset,
     threshold: rect('#work').top + scrollY - inset - 1,

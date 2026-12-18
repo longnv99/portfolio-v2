@@ -28,11 +28,14 @@ Giữ server production đang chạy. Mở terminal khác. Cần Chrome cục b�
 npx.cmd playwright install --only-shell chromium webkit
 npm.cmd test
 npm.cmd run review
+npm.cmd run polish
+npm.cmd run interactions
 npm.cmd run scenes
 npm.cmd run motion
 npm.cmd run story
 npm.cmd run header
 node tests/static.mjs
+node tests/calendar.mjs
 npm.cmd run network
 npm.cmd run measure
 ```
@@ -57,8 +60,8 @@ Giữ adapter do nền tảng cung cấp nếu có. Không đăng ký bộ tối
 
 ## Chỉnh nội dung
 
-- `design/content.seed.json` chứa thông tin cá nhân, timeline, kỹ năng, dự án, nguồn và demo. `lib/content.ts` bổ sung mô tả minh họa và kỹ thuật theo slug. `milestones` lưu cả bốn vị trí theo thứ tự mới nhất trước, `skills` chứa các nhóm phím của Toolbox. Câu chuyện về Bug nằm trong `components/Below.tsx`.
-- Khi thêm dự án, thêm chi tiết theo slug, bìa AVIF cùng WebP ở `public/art/` và kiểm tra lại danh sách, trang chi tiết, sitemap cùng thứ tự ba thẻ nổi bật.
+- `design/content.seed.json` chứa thông tin cá nhân, timeline, kỹ năng, dự án, nguồn và demo. `lib/projects.ts` kiểm tra schema và chọn minh họa. `milestones` lưu cả bốn vị trí theo thứ tự mới nhất trước, `skills` chứa các nhóm phím của Toolbox. Câu chuyện về Bug nằm trong `components/Below.tsx`.
+- [Thêm dự án, đổi bìa, cập nhật lịch GitHub](docs/PROJECTS.md). [Thêm chuyển động và hành vi](docs/MOTION.md). `npm.cmd run polish` chụp năm chiều rộng ở hai theme. `npm.cmd run interactions` kiểm tra thao tác, gallery, theme, bàn phím, va chạm khi phóng to và nhiều frame. Nếu dùng cổng khác, đặt `$env:BASE_URL='http://127.0.0.1:3030/'` tương ứng với server production.
 - `app/base.css` chứa màu, font và bố cục menu. `app/header.css` và `lib/navigation.ts` xử lý sticky, đường gạch chân và thanh tiến trình. `lib/entrance.ts` và `app/story.css` quản lý chuyển cảnh. `app/home.css`, `app/sections.css` và `app/motion.css` lần lượt quản lý Hero và lưới, phần dưới, chuyển động. `components/HeroArt.tsx` dùng tọa độ 844 × 530 cho từng tranh.
 - `components/Cat.tsx` chứa hình gốc SVG. Sửa điểm đỗ trong `lib/paths.ts`, hành vi trong `lib/behaviour.ts`, pose trong `components/mini.css`. Khi thay khoảng cách section, chạy lại `node tests/layout.mjs`.
 - Nhấn phím Enter màu coral trong tranh hoặc Tab đến phím rồi Enter/Space. Cuộn đến Work để gặp Mini Bug. Vuốt bằng click hoặc chạm, bấm ba lần để thấy dấu hỏi. Sau 24,5 giây nghỉ, mèo ngủ. Chỉ lựa chọn theme được lưu. Animation và Mini Bug luôn hoạt động dù hệ điều hành yêu cầu giảm chuyển động. Xem [cơ chế điều chỉnh và giới hạn tiếp cận](docs/MOTION.md).
