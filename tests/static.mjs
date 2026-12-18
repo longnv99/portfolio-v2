@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { parse } from 'parse5'
 import { enhance } from '../scripts/static-pages.mjs'
 import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
 const script = '<script type="module" src="/portfolio.js"></script>'
 const input = `<!DOCTYPE html><html><head><title>Static</title><script>window.theme="dark"</script><link rel="preload" href="/fonts/test.woff2" as="font"><script src="/_next/static/chunks/framework.js"></script><link rel="preload" href="/_next/static/chunks/runtime.js" as="script"></head><body><div data-island="navigation"></div><main data-static-page=""><p>Read me</p></main><div data-island="activity"></div><script type="application/ld+json">{"message":"hello"}</script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"payload"])</script></body></html>`
@@ -24,6 +25,24 @@ assert.throws(() => enhance(input.replaceAll('__next_f', 'changed'), script, par
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:3000/'
 const { projects } = JSON.parse(await readFile('design/content.seed.json', 'utf8'))
+// Vercel reads the files from disk, including error routes that HTTP smoke tests miss.
+const appDir = join('.next', 'server', 'app')
+const { routes } = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'))
+for (const page of [
+  '/_global-error',
+  '/_not-found',
+  '/',
+  '/work',
+  ...projects.map((p) => '/work/' + p.slug),
+]) {
+  const stem = page === '/' ? 'index' : page.slice(1)
+  assert.equal(routes[page]?.dataRoute, '/' + stem + '.rsc')
+  for (const ext of ['.rsc', '.html', '.meta']) {
+    const file = join(appDir, stem + ext)
+    assert((await readFile(file)).length > 0, 'Empty prerender file ' + file)
+  }
+  console.log('OK Next.js output', page)
+}
 for (const path of ['', 'work', ...projects.map((p) => 'work/' + p.slug)]) {
   const page = await fetch(new URL(path, base))
   assert.equal(page.status, 200)

@@ -38,3 +38,9 @@
 - 13 · Bản production tại http://127.0.0.1:3000/#experience. Lint, typecheck, build, kiểm tra 5 trang tĩnh, story, header, review, layout và motion đã đạt. Xem ảnh trong artifacts/review/index.html#journey và số đo trong docs/QA.md. 16 cấu hình Chromium/WebKit có đủ 4 mốc và 7 nhóm với 20 phím. Đã kiểm tra 22 chiều rộng khi tắt JS, 203 vị trí Mini Bug và 13 lượt chuyển động. Cập nhật PROMPT.md, README.md, docs/ASSETS.md và docs/MOTION.md. Chưa commit, push hoặc deploy.
 
 - 14 · Theo yêu cầu của chủ dự án, khởi tạo Git trên nhánh main và cấu hình origin tới https://github.com/longnv99/portfolio-v2.git cho lần push đầu. Đã kiểm tra danh sách 96 tệp, bao gồm mã nguồn, dữ liệu, hai mẫu thiết kế, tài nguyên, bộ kiểm thử và tài liệu. Thư mục artifacts chứa bằng chứng kiểm thử cục bộ được loại khỏi Git. Không thực hiện deploy.
+
+- 15 · Khắc phục lỗi đóng gói Vercel của f47700c. Thêm kiểm tra tệp đầu ra trong tests/static.mjs, xác nhận lỗi thiếu _global-error.rsc trên bản cũ. Bỏ adapterPath. Sau next build, scripts/optimize-pages.mjs chỉ ghi HTML đã chọn và module phía trình duyệt. Đã qua 7 route, 5 kiểm tra HTTP và đối chiếu mã băm HTML trang chủ cùng 3 tệp JavaScript trước và sau sửa. Kiểm tra thêm bằng Vercel CLI trong bản sao tạm.
+
+- 16 · Đã chạy lint, typecheck, build, npm test, kiểm tra 7 route trên đĩa và 5 trang HTTP, 7 cấu hình mạng và 6 lượt Lighthouse. Trung vị Performance mobile 98, desktop 100. Vercel CLI bị EPERM khi cài bằng symlink. Chạy trực tiếp builder @vercel/next 40.0.2 trên Node 26.15.1 thành công với 97 đầu ra và 29 quy tắc route. Có đủ _global-error.rsc và ba bundle JS. Xem docs/QA.md. Bản sửa đang ở local, chưa commit, push hoặc deploy.
+
+- 17 · Theo yêu cầu của chủ dự án, đưa bản sửa đóng gói Vercel lên nhánh main của longnv99/portfolio-v2. Bản sửa gồm bước tối ưu HTML sau next build, kiểm thử các tệp prerender và tài liệu. Phần tích hợp GitHub của Vercel sẽ xử lý lần build trên máy chủ.

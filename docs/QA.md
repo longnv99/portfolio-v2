@@ -2,6 +2,13 @@
 
 Ngày 18/12/2026 · Windows · [Bản production local](http://127.0.0.1:3000/). Next 16.5.3, Node 22.14. Lệnh chạy lại có trong [README](../README.md). [Thư viện ảnh và video](../artifacts/review/index.html) có thể mở trực tiếp trên máy. Các tệp bằng chứng trong [artifacts/review](../artifacts/review/) được loại trừ khỏi Git.
 
+## Sửa lỗi đóng gói Vercel
+
+- Trên commit `f47700c`, `next build` thành công nhưng Vercel báo thiếu `.next/server/app/_global-error.rsc`. Bộ kiểm thử `node tests/static.mjs` đã tái hiện đúng lỗi trên bản cũ. Khi dùng adapter riêng, Next.js 16.5.3 đặt RSC trong `.next/server/route-cache`.
+- Đã bỏ `adapterPath`, chạy tối ưu HTML sau `next build` bằng `npm run build`. Tệp HTML trang chủ do server local trả về và 3 tệp JavaScript có cùng mã băm SHA-256 trước và sau sửa. Đã kiểm tra lại các tệp RSC, HTML, meta của 7 route (gồm cả hai trang lỗi), module và metadata qua HTTP của 5 trang. Lint, typecheck, build và npm test trên Chromium và WebKit đều thành công.
+- Vercel CLI 69.4.0 gặp EPERM khi tạo liên kết tượng trưng trong cache cài đặt builder trên Windows. Trong thư mục tạm đã chạy trực tiếp `@vercel/next` 40.0.2 cùng `@vercel/build-utils` 15.14.2 với Node 26.15.1 và các gói của dự án đã cài từ lockfile. Trình đóng gói gọi `npm run build`, tạo 97 đầu ra và 29 quy tắc route, có `_global-error.rsc` cùng 3 tệp JS trùng mã băm bản local. Đây là kiểm tra builder tại máy. Chưa thực hiện deploy mới trên Vercel.
+- [Lighthouse sau sửa](../artifacts/build-verification/artifacts/review/lighthouse.json) trên production local có trung vị 3 lượt mobile đạt 98 điểm, LCP 2,41 giây và desktop 100 điểm, LCP 0,49 giây. CLS bằng 0 trong cả sáu lượt. [Mạng sau sửa](../artifacts/build-verification/artifacts/review/network.json). Các bảng hiệu năng bên dưới lưu mốc trước khi thay đổi nội dung Journey và Toolbox.
+
 ## Hình ảnh và nội dung
 
 Ảnh so sánh đặt mẫu bên trái, trình duyệt bên phải. Tranh lấy riêng từ hai ảnh được cung cấp. Tên, nút, điều hướng, tiêu đề, thẻ và liên kết là HTML. Biến thể màu, phối cảnh bên dưới và Mini Bug được mô tả trong [ASSETS.md](ASSETS.md).
@@ -90,6 +97,6 @@ Ngày 18/12/2026 · Windows · [Bản production local](http://127.0.0.1:3000/).
 
 ### Các thay đổi đã đo
 
-- Giữ Next.js App Router, TypeScript và React. Chỉ xử lý trang HTML hoàn chỉnh đã đánh dấu data-static-page. Next.js dùng adapter trong scripts/static-pages.mjs để loại phần khởi động router và dữ liệu Flight ở các trang điều hướng bằng liên kết HTML. scripts/client.tsx khởi tạo đúng các vùng tương tác. esbuild và parse5 chỉ dùng ở bước build. Trang mới chưa đánh dấu và trang lỗi dùng cơ chế mặc định.
-- Cần kiểm tra lại adapter nếu đổi phiên bản Next.js, dùng Server Actions hay thêm component cần tương tác ngoài các vùng này. Bài kiểm tra `node tests/static.mjs` kiểm tra đầu ra, module, metadata trên 5 URL và đảm bảo adapter giữ nguyên trang không đăng ký. Bản dev vẫn dùng Next mặc định. Đã thử mở menu, đổi theme, bấm Enter và vuốt Mini Bug trên dev 3001.
+- Giữ Next.js App Router, TypeScript và React. Chỉ xử lý trang HTML hoàn chỉnh đã đánh dấu data-static-page. Bước sau build dùng scripts/optimize-pages.mjs và scripts/static-pages.mjs để thay phần khởi động router và dữ liệu Flight nội tuyến ở các trang điều hướng bằng liên kết HTML. scripts/client.tsx khởi tạo đúng các vùng tương tác. esbuild và parse5 chỉ dùng ở bước build. Trang mới chưa đánh dấu và trang lỗi dùng cơ chế mặc định.
+- Cần kiểm tra lại bước tối ưu HTML nếu đổi phiên bản Next.js, dùng Server Actions hay thêm component cần tương tác ngoài các vùng này. Bài kiểm tra `node tests/static.mjs` kiểm tra đầu ra, module, metadata trên 5 URL và đảm bảo bộ tối ưu giữ nguyên trang không đăng ký. Bản dev vẫn dùng Next mặc định. Đã thử mở menu, đổi theme, bấm Enter và vuốt Mini Bug trên dev 3001.
 - Ảnh 720 px cho mobile DPR trung bình và ảnh Slow Life tối 640 px giảm thêm dữ liệu. Giữ master 844 px ở DPR 2 theo mẫu. Mỗi phép đo dùng bản đầy đủ hiệu ứng, không tắt tính năng riêng cho Lighthouse.

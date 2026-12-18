@@ -45,11 +45,15 @@ npm.cmd run measure
 
 ## Cách bản production tải trang
 
-Next.js dựng sẵn HTML, CSS và metadata. Trên năm trang nội dung có `data-static-page`, bộ xử lý `scripts/static-pages.mjs` dùng hook `onBuildComplete` của Next.js để thay phần khởi động router và dữ liệu Flight trong HTML bằng module React nhỏ hơn. Các liên kết là thẻ a thật, trình duyệt xử lý chuyển trang. Bản dev vẫn dùng cơ chế mặc định của Next. Vẫn chạy `npm.cmd run build` và `npm.cmd start` như trên.
+Dùng `npm.cmd run build` trên Windows hoặc `npm run build` trên Vercel. Lệnh này chạy `next build` để xuất đủ HTML, RSC, metadata và các segment vào `.next/server/app`, sau đó chạy `node scripts/optimize-pages.mjs`. Nếu chỉ gọi `next build`, trang vẫn dùng JavaScript mặc định của Next.js.
+
+Bộ tối ưu đọc danh sách trang tĩnh từ `.next/prerender-manifest.json`. Trên năm trang nội dung có `data-static-page`, `scripts/static-pages.mjs` thay phần khởi động router và dữ liệu Flight nội tuyến bằng module React nhỏ hơn. Trình duyệt chuyển trang qua liên kết HTML. Các tệp RSC, metadata và trang lỗi được giữ nguyên. Bản dev vẫn dùng cơ chế mặc định của Next.
+
+Không đăng ký bộ tối ưu HTML bằng `adapterPath`. Với Next.js 16.5.3, cấu hình đó chuyển dữ liệu vào `.next/server/route-cache` và khiến trình đóng gói Vercel không tìm thấy `.next/server/app/_global-error.rsc`.
 
 - `parse5` xác định vị trí thẻ trong HTML, `esbuild` đóng gói các component đang dùng. Hai gói chỉ cần lúc build. Không bỏ devDependencies khi cài trên máy build.
 - Thêm một vùng tương tác vào trang đã tối ưu cần đăng ký cả trong `scripts/client.tsx` và danh sách vùng trong bộ xử lý. Khởi tạo lại đúng props của bản render server. Với một trang mới cần Server Actions, router phía client hay thành phần động chưa đăng ký, để trang đó dùng cơ chế mặc định bằng cách bỏ thuộc tính `data-static-page` trên trang đó.
-- Sau khi nâng Next, kiểm tra lại cấu trúc HTML, tệp module và trang được xử lý bằng `node tests/static.mjs` trên production rồi chạy các bài kiểm thử tương tác. Dữ liệu của Next có thể thay đổi giữa các phiên bản. Xem [kiểm chứng hiệu năng](docs/QA.md).
+- Sau khi nâng Next, kiểm tra lại các tệp .rsc, .html và .meta trên 7 route, cấu trúc HTML và tệp module bằng `node tests/static.mjs` trên production rồi chạy các bài kiểm thử tương tác. Dữ liệu của Next có thể thay đổi giữa các phiên bản. Xem [kiểm chứng hiệu năng](docs/QA.md).
 
 ## Chỉnh nội dung
 

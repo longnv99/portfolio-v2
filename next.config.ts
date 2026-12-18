@@ -1,6 +1,5 @@
 import type { NextConfig } from 'next'
 const config: NextConfig = {
-  adapterPath: require.resolve('./scripts/static-pages.mjs'),
   devIndicators: false,
   poweredByHeader: false,
   async headers() {
