@@ -44,3 +44,5 @@
 - 16 · Đã chạy lint, typecheck, build, npm test, kiểm tra 7 route trên đĩa và 5 trang HTTP, 7 cấu hình mạng và 6 lượt Lighthouse. Trung vị Performance mobile 98, desktop 100. Vercel CLI bị EPERM khi cài bằng symlink. Chạy trực tiếp builder @vercel/next 40.0.2 trên Node 26.15.1 thành công với 97 đầu ra và 29 quy tắc route. Có đủ _global-error.rsc và ba bundle JS. Xem docs/QA.md. Bản sửa đang ở local, chưa commit, push hoặc deploy.
 
 - 17 · Theo yêu cầu của chủ dự án, đưa bản sửa đóng gói Vercel lên nhánh main của longnv99/portfolio-v2. Bản sửa gồm bước tối ưu HTML sau next build, kiểm thử các tệp prerender và tài liệu. Phần tích hợp GitHub của Vercel sẽ xử lý lần build trên máy chủ.
+
+- 18 · Sau khi push afa4d58, Vercel bật adapter tích hợp và tạo Build Output v3. Đã tái hiện thiếu .next/server/app/index.html, chuyển bộ tối ưu sang đọc HTML và ghi bundle trong cây .next/output khi có cấu hình v3. Đã kiểm tra đầu ra ở cả hai chế độ, bổ sung kiểm thử cho các gói JavaScript và trang lỗi. Tiếp tục theo dõi build tự động của bản sửa.

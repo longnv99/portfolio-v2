@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { parse } from 'parse5'
 import { enhance } from '../scripts/static-pages.mjs'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const script = '<script type="module" src="/portfolio.js"></script>'
@@ -25,25 +26,47 @@ assert.throws(() => enhance(input.replaceAll('__next_f', 'changed'), script, par
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:3000/'
 const { projects } = JSON.parse(await readFile('design/content.seed.json', 'utf8'))
-// Vercel reads the files from disk, including error routes that HTTP smoke tests miss.
-const appDir = join('.next', 'server', 'app')
+// Verify whichever layout the builder actually produced, including the error pages.
+const paths = ['', 'work', ...projects.map((p) => 'work/' + p.slug)]
+const packaged = existsSync('.next/output/config.json')
+const appDir = packaged ? '.next/output/functions' : '.next/server/app'
+const publicDir = packaged ? '.next/output/static' : '.'
 const { routes } = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'))
-for (const page of [
-  '/_global-error',
-  '/_not-found',
-  '/',
-  '/work',
-  ...projects.map((p) => '/work/' + p.slug),
-]) {
-  const stem = page === '/' ? 'index' : page.slice(1)
-  assert.equal(routes[page]?.dataRoute, '/' + stem + '.rsc')
-  for (const ext of ['.rsc', '.html', '.meta']) {
-    const file = join(appDir, stem + ext)
-    assert((await readFile(file)).length > 0, 'Empty prerender file ' + file)
+const assets = packaged ? join(publicDir, '_next/static/portfolio') : '.next/static/portfolio'
+const bundles = await readdir(assets)
+assert(
+  bundles.some((file) => file.startsWith('MiniBug-')),
+  'Missing Mini Bug bundle',
+)
+
+for (const path of ['_global-error', '_not-found', ...paths]) {
+  const stem = path || 'index'
+  assert.equal(routes['/' + path]?.dataRoute, '/' + stem + '.rsc')
+  if (packaged && path === '_not-found') {
+    // The adapter serves these directly from the static output.
+    for (const file of ['404.html', '500.html'])
+      assert((await readFile(join(publicDir, file))).length > 0, 'Empty error page ' + file)
+    continue
   }
-  console.log('OK Next.js output', page)
+  const extensions = packaged
+    ? ['.prerender-fallback.html', '.rsc.prerender-fallback.rsc', '.prerender-config.json']
+    : ['.html', '.rsc', '.meta']
+  for (const ext of extensions) {
+    const file = join(appDir, stem + ext)
+    const body = await readFile(file, 'utf8')
+    assert(body.length > 0, 'Empty prerender file ' + file)
+    if (ext.endsWith('.html') && paths.includes(path)) {
+      const scripts = Array.from(body.matchAll(/\/_next\/static\/portfolio\/([^"]+\.js)"/g), (m) => m[1])
+      assert(
+        scripts.some((name) => name.startsWith('client-')),
+        'Missing entry in ' + file,
+      )
+      for (const name of scripts) assert(bundles.includes(name), 'Missing bundle ' + name)
+    }
+  }
+  console.log('OK', packaged ? 'Vercel' : 'Next.js', 'output', '/' + path)
 }
-for (const path of ['', 'work', ...projects.map((p) => 'work/' + p.slug)]) {
+for (const path of paths) {
   const page = await fetch(new URL(path, base))
   assert.equal(page.status, 200)
   const body = await page.text()

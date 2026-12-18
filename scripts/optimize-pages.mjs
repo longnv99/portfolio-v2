@@ -1,10 +1,11 @@
+import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { build, transform } from 'esbuild'
 import { parse } from 'parse5'
 import { enhance } from './static-pages.mjs'
 
-async function bundleClient() {
+async function bundleClient(outdir) {
   const result = await build({
     absWorkingDir: process.cwd(),
     entryPoints: ['scripts/client.tsx'],
@@ -16,7 +17,7 @@ async function bundleClient() {
     jsx: 'automatic',
     metafile: true,
     define: { 'process.env.NODE_ENV': '"production"' },
-    outdir: join('.next', 'static', 'portfolio'),
+    outdir,
     entryNames: '[name]-[hash]',
     chunkNames: '[name]-[hash]',
     plugins: [
@@ -55,14 +56,17 @@ async function bundleClient() {
   return bootstrap
 }
 
-// Let Next finish its standard build first. Vercel needs the original .rsc,
-// .meta and segment files in .next/server/app, including the error routes.
+// Vercel's native adapter can finish packaging before this script runs.
+// Detect the actual output, since both types of build can run on Vercel.
 const { routes } = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'))
-const appDir = join('.next', 'server', 'app')
-const bootstrap = await bundleClient()
+const packaged = existsSync('.next/output/config.json')
+const appDir = packaged ? '.next/output/functions' : '.next/server/app'
+const assetDir = packaged ? '.next/output/static/_next' : '.next'
+const bootstrap = await bundleClient(join(assetDir, 'static', 'portfolio'))
 const optimized = []
 for (const [pathname, route] of Object.entries(routes)) {
   if (
+    pathname.startsWith('/_') ||
     route.routeType !== 'page' ||
     route.compute !== 'static' ||
     route.response !== 'complete' ||
@@ -70,7 +74,8 @@ for (const [pathname, route] of Object.entries(routes)) {
   )
     continue
 
-  const file = join(appDir, route.dataRoute.slice(0, -4) + '.html')
+  const stem = route.dataRoute.slice(0, -4)
+  const file = join(appDir, stem + (packaged ? '.prerender-fallback.html' : '.html'))
   const original = await readFile(file, 'utf8')
   const html = enhance(original, bootstrap, parse)
   if (original === html) continue

@@ -9,6 +9,11 @@ Ngày 18/12/2026 · Windows · [Bản production local](http://127.0.0.1:3000/).
 - Vercel CLI 69.4.0 gặp EPERM khi tạo liên kết tượng trưng trong cache cài đặt builder trên Windows. Trong thư mục tạm đã chạy trực tiếp `@vercel/next` 40.0.2 cùng `@vercel/build-utils` 15.14.2 với Node 26.15.1 và các gói của dự án đã cài từ lockfile. Trình đóng gói gọi `npm run build`, tạo 97 đầu ra và 29 quy tắc route, có `_global-error.rsc` cùng 3 tệp JS trùng mã băm bản local. Đây là kiểm tra builder tại máy. Chưa thực hiện deploy mới trên Vercel.
 - [Lighthouse sau sửa](../artifacts/build-verification/artifacts/review/lighthouse.json) trên production local có trung vị 3 lượt mobile đạt 98 điểm, LCP 2,41 giây và desktop 100 điểm, LCP 0,49 giây. CLS bằng 0 trong cả sáu lượt. [Mạng sau sửa](../artifacts/build-verification/artifacts/review/network.json). Các bảng hiệu năng bên dưới lưu mốc trước khi thay đổi nội dung Journey và Toolbox.
 
+### Adapter tích hợp trên Vercel
+
+- Lần build `afa4d58` đã dùng adapter do Vercel cung cấp. Sau khi adapter chạy xong, HTML trang chủ ở `.next/output/functions/index.prerender-fallback.html` nên đọc cố định `.next/server/app/index.html` gây lỗi. Đã tái hiện bằng builder trên với `NEXT_ENABLE_ADAPTER=1` trong bản sao tạm. Trên Windows, môi trường thử nghiệm riêng dùng junction thay symlink cho các thư mục .func. Không cần thay đổi quyền máy hoặc cài thêm gói trong repo.
+- Bộ tối ưu nhận diện Build Output v3 qua `.next/output/config.json` và ghi các gói React vào cây static của chính đầu ra đó. Bộ kiểm thử kiểm tra cả HTML, RSC, trang lỗi, JavaScript và Mini Bug ở đúng vị trí. Đã kiểm tra lại cả bản Next.js mặc định và bản đóng gói adapter v3 trong thư mục tạm. Kiểm tra HTTP của tests/static.mjs dùng server tại BASE_URL, mặc định là bản production local.
+
 ## Hình ảnh và nội dung
 
 Ảnh so sánh đặt mẫu bên trái, trình duyệt bên phải. Tranh lấy riêng từ hai ảnh được cung cấp. Tên, nút, điều hướng, tiêu đề, thẻ và liên kết là HTML. Biến thể màu, phối cảnh bên dưới và Mini Bug được mô tả trong [ASSETS.md](ASSETS.md).
