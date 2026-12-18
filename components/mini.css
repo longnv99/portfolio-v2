@@ -1,0 +1,198 @@
+.companion {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  z-index: 2;
+}
+.mini {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  pointer-events: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  --turn: 1;
+}
+.mini[hidden] {
+  display: none;
+}
+.mini .direction {
+  display: block;
+  width: 47px;
+  transform: scaleX(var(--turn));
+}
+.mini .cat {
+  width: 100%;
+}
+.mini .face {
+  transform-origin: 40px 30px;
+  rotate: var(--tilt, 0deg);
+  transition: rotate 0.22s;
+}
+.mini .pupils {
+  translate: var(--look, 0px) var(--rise, 0px);
+  transition: translate 0.17s;
+}
+.mini .tail {
+  transform-origin: 19px 45px;
+  animation: flick 5.4s ease-in-out infinite;
+}
+.mini[data-pose='walk'] .feet path:first-child,
+.chase .feet path:first-child {
+  animation: stride 0.34s infinite;
+}
+.mini[data-pose='walk'] .feet path + path,
+.chase .feet path + path {
+  animation: stride 0.34s -0.17s infinite;
+}
+.mini[data-pose='walk'] .belly {
+  transform-origin: 32px 52px;
+  scale: 1.08 0.85;
+}
+.mini[data-pose='sleep'] .nap,
+.mini[data-pose='pet'] .smile {
+  display: block;
+}
+.mini[data-pose='sleep'] .upright,
+.mini[data-pose='pet'] .cat-eyes {
+  display: none;
+}
+.mini[data-pose='pet'] .face {
+  animation: nuzzle 0.8s ease-in-out;
+}
+.heart,
+.huh,
+.zzz {
+  display: none;
+  position: absolute;
+  left: 36%;
+  bottom: 94%;
+  width: 21px;
+  font: 650 16px var(--display);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.huh,
+.zzz {
+  color: var(--green);
+  background: var(--paper);
+  border-radius: 50%;
+  width: 26px;
+}
+.mini[data-pose='pet'] .heart,
+.mini[data-pose='puzzled'] .huh,
+.mini[data-react='cyberpunk-terminal'] .huh,
+.mini[data-pose='sleep'] .zzz {
+  display: block;
+}
+.mini[data-pose='pet'] .heart {
+  animation: love 0.8s ease-out;
+}
+.mini[data-pose='sleep'] .zzz {
+  bottom: 60%;
+  left: 62%;
+}
+.mini[data-pose='puzzled'] .face,
+.mini[data-react='cyberpunk-terminal'] .face {
+  rotate: -18deg;
+}
+.mini[data-react='slow-life'] .face {
+  translate: 0 3px;
+  rotate: 10deg;
+}
+.mini[data-react='nestjs-boilerplate'] .face {
+  rotate: -8deg;
+}
+.mini[data-react='nestjs-boilerplate'] .cat-eyes {
+  animation: watch 0.65s 2;
+}
+html[data-docked] .chase {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+html[data-docked] .chase * {
+  animation-play-state: paused;
+}
+.rule.tracks svg {
+  animation: step 0.3s backwards;
+}
+.rule.tracks svg:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.rule.tracks svg:last-child {
+  animation-delay: 0.2s;
+}
+@keyframes stride {
+  0%,
+  100% {
+    translate: -3px 0;
+  }
+  50% {
+    translate: 4px -2px;
+  }
+}
+@keyframes flick {
+  55%,
+  100% {
+    rotate: 0deg;
+  }
+  79% {
+    rotate: -9deg;
+  }
+}
+@keyframes love {
+  from {
+    scale: 0.55;
+    opacity: 0.9;
+  }
+  65% {
+    scale: 1.12;
+    opacity: 1;
+  }
+  to {
+    translate: 0 -10px;
+    opacity: 0;
+  }
+}
+@keyframes nuzzle {
+  33% {
+    transform: rotate(-18deg) translateY(3px);
+  }
+  70% {
+    transform: rotate(10deg) translateY(2px);
+  }
+}
+@keyframes watch {
+  50% {
+    transform: translate(1px, 1px);
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .mini .direction {
+    width: 36px;
+  }
+  .mini .heart,
+  .mini .huh {
+    bottom: 78%;
+  }
+}
+
+.mini .cat-eyes {
+  transform-origin: 42px 22px;
+  animation: cat-blink 4.7s ease-in-out infinite;
+}
+.mini[data-pose='sleep'] .nap {
+  transform-origin: 32px 57px;
+  animation: breathe 3.3s ease-in-out infinite;
+}
+.mini[data-pose='sleep'] .zzz {
+  animation: dream 3.3s ease-in infinite;
+}
+.mini[data-pose='sleep'] .tail,
+.mini[data-pose='sleep'] .cat-eyes {
+  animation-play-state: paused;
+}

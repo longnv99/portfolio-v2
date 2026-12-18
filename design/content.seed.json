@@ -1,0 +1,82 @@
+{
+  "person": {
+    "name": "Nguyen Van Long",
+    "nickname": "Snoopy",
+    "role": "Software Engineer",
+    "location": "Hanoi, Vietnam",
+    "domain": "snoopy.io.vn",
+    "github": "https://github.com/longnv99",
+    "email": "litlong99@gmail.com",
+    "intro": "I build web apps, backend services and tiny 3D worlds.",
+    "bio": "I’m Long, also known as Snoopy. I’m a software engineer based in Hanoi, Vietnam. I work on web applications, backend services and small 3D worlds you can explore in a browser."
+  },
+  "mascot": {
+    "name": "Bug",
+    "title": "Chief Bug Officer",
+    "story": "Bug stepped on Enter once. The build passed. We’re still investigating.",
+    "tagline": "It works. But why?",
+    "footer": "Build passed. Cat asleep."
+  },
+  "milestones": [
+    {
+      "period":"Jul 2024 – Present",
+      "company":"Ekotek",
+      "role":"Software Developer",
+      "text":"I build blockchain products, desktop apps, and mini apps for Telegram and LINE."
+    },
+    {
+      "period":"Oct 2023 – Jun 2024",
+      "company":"React Plus Group",
+      "role":"Software Developer",
+      "text":"I used React and Vue to build fintech apps with AI-powered analytics."
+    },
+    {
+      "period":"2022 – Sep 2023",
+      "company":"Ekoios",
+      "role":"Frontend Developer",
+      "text":"I moved into frontend development, building interfaces for blockchain apps."
+    },
+    {
+      "period":"2021",
+      "company":"TTC Solution",
+      "role":"Android Developer Intern",
+      "text":"I got my start building Android apps in Java and Kotlin."
+    }
+  ],
+  "projects": [
+    {
+      "slug":"slow-life","title":"Slow Life","subtitle":"Lakeside Farm Retreat",
+      "summary":"Grow crops, tend to the animals and fish from a quiet pier in a first-person browser game.",
+      "stack":["React","TypeScript","Three.js"],
+      "source":"https://github.com/longnv99/slow-life-farm",
+      "demo":"https://slow-life-farm-brown.vercel.app/","demoLabel":"Play now"
+    },
+    {
+      "slug":"nestjs-boilerplate","title":"NestJS Boilerplate",
+      "summary":"A NestJS starter with MongoDB repositories, JWT authentication and role-based access control.",
+      "stack":["NestJS","MongoDB","JWT"],"additionalTools":["Passport.js"],
+      "source":"https://github.com/longnv99/boilerplate-nestjs"
+    },
+    {
+      "slug":"cyberpunk-terminal","title":"Cyberpunk Terminal",
+      "summary":"A responsive web terminal with CRT scanlines, neon accents and interactive navigation.",
+      "stack":["HTML","CSS","JavaScript"],
+      "source":"https://github.com/longnv99/vibe-code-ui-cyberpunk",
+      "demo":"https://vibe-code-ui-cyberpunk.vercel.app/","demoLabel":"Live demo"
+    }
+  ],
+  "archiveCandidates": [
+    {"title":"Movie App","source":"https://github.com/longnv99/reactjs-movie-app"},
+    {"title":"Shop – Frica","source":"https://github.com/longnv99/reactjs-web-ecommerce"}
+  ],
+  "skills": {
+    "Web":["TypeScript","React","Next.js","Vue"],
+    "Backend":["Node.js","NestJS","Express"],
+    "Database":["MongoDB","MySQL"],
+    "Desktop App":["C#","Avalonia"],
+    "3D":["Three.js","React Three Fiber"],
+    "Tools":["Git","Vite","Docker"],
+    "AI Agents":["Claude","Codex","GLM (Z.ai)","MiniMax"]
+  },
+  "contact": "Want to talk about a project or swap notes on browser games? I’d love to hear from you."
+}

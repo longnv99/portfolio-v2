@@ -1,0 +1,448 @@
+.paint,
+.paint > svg,
+.paint > i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.paint > i {
+  background: var(--art) center/contain no-repeat;
+}
+.paint.night,
+html[data-theme='dark'] .paint.day,
+html:not([data-theme]) .paint {
+  display: none;
+}
+html[data-theme='dark'] .paint.night {
+  display: block;
+}
+.paint .sway {
+  transform-origin: 82.7% 39%;
+  animation: sway 5.8s ease-in-out infinite;
+}
+.first,
+.second {
+  animation: bob 3.6s ease-in-out infinite;
+}
+.second {
+  animation-delay: -1.4s;
+}
+.lid {
+  transform-origin: 0 0;
+}
+.blink:not(.pressed) .lid {
+  animation: blink 0.16s ease-in-out;
+}
+.glance {
+  animation: glance 7s ease-in-out infinite;
+}
+.fall {
+  stroke-dasharray: 6 28 3 21;
+  animation: fall 1.25s linear infinite;
+  opacity: 0.82;
+}
+.ripple,
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ripple {
+  animation: ripple 2.6s ease-out infinite;
+}
+.spark {
+  animation: twinkle 2s ease-in-out infinite;
+}
+.console {
+  opacity: 0;
+}
+.pressed .console {
+  opacity: 1;
+  animation: passed 1.76s ease-out both;
+}
+.pressed .glance {
+  animation: up 1.7s ease both;
+}
+.pressed .first,
+.pressed .second {
+  animation: pop 0.74s cubic-bezier(0.35, 0.1, 0.16, 1.6);
+}
+.pressed .second {
+  animation-delay: 0.08s;
+}
+.pressed :is(.keycap, .paw) {
+  animation: push 0.52s ease-out;
+}
+.enter:hover {
+  box-shadow: inset 0 0 12px #ffeeaa60;
+}
+@keyframes push {
+  20%,
+  58% {
+    transform: translateY(3px);
+  }
+}
+@keyframes passed {
+  0%,
+  8%,
+  100% {
+    opacity: 0;
+  }
+  17%,
+  88% {
+    opacity: 1;
+  }
+}
+@keyframes up {
+  14%,
+  81% {
+    transform: translate(-4px, -2px);
+  }
+}
+@keyframes pop {
+  35% {
+    transform: translateY(-2%);
+  }
+}
+@keyframes blink {
+  48%,
+  60% {
+    transform: scaleY(0.04);
+  }
+}
+@keyframes glance {
+  0%,
+  8%,
+  35%,
+  80%,
+  100% {
+    transform: none;
+  }
+  14%,
+  30% {
+    transform: translate(-4px, -2px);
+  }
+  63%,
+  74% {
+    transform: translate(-10px, 6px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: none;
+  }
+  48% {
+    transform: translateY(-1.1%);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  42% {
+    transform: rotate(3deg);
+  }
+  66% {
+    transform: rotate(1deg);
+  }
+  81% {
+    transform: rotate(1.8deg);
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  22%,
+  72% {
+    opacity: 0.78;
+  }
+  to {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.42);
+  }
+  22% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (pointer: coarse) {
+  .eye i {
+    animation: look 7.4s ease infinite;
+  }
+}
+@keyframes look {
+  15%,
+  35% {
+    transform: translate(-0.012em, 0.072em);
+  }
+}
+.card h3 svg {
+  transition: transform 0.2s;
+}
+.card:is(:hover, :focus-visible) h3 svg {
+  transform: translate(2px, -2px);
+}
+.card:is(:hover, :focus-visible) .cover i {
+  position: absolute;
+}
+.card:is(:hover, :focus-visible) .slow-life i {
+  border: 2px solid #fff8ce;
+  border-radius: 50%;
+  bottom: 9%;
+  right: 6%;
+  width: 19%;
+  height: 5%;
+  animation: ripple 1.65s infinite;
+}
+.card:is(:hover, :focus-visible) .nestjs-boilerplate i {
+  width: 2%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #afffdb;
+  box-shadow: 0 0 8px 3px #70ffb9;
+  top: 28.6%;
+  left: 59%;
+  animation: twinkle 0.93s infinite;
+}
+.card:is(:hover, :focus-visible) .cyberpunk-terminal i {
+  width: 5.4%;
+  height: 2.3%;
+  background: #191b36;
+  top: 49.4%;
+  left: 33.5%;
+  animation: twinkle 0.85s steps(2) infinite;
+}
+.arrived svg {
+  animation: step 0.34s backwards;
+}
+.arrived svg:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.arrived svg:last-child {
+  animation-delay: 0.4s;
+}
+@keyframes step {
+  from {
+    opacity: 0;
+    scale: 0.65;
+  }
+}
+.chase {
+  left: 0;
+  animation: chase 15s linear infinite;
+}
+.chase .cat,
+.mini[data-pose='walk'] .cat {
+  animation: trot 0.34s ease-in-out infinite;
+}
+.butterfly {
+  animation: float 1.3s ease-in-out infinite;
+}
+.butterfly:before,
+.butterfly:after {
+  animation: flutter 0.35s ease-in-out infinite;
+}
+@keyframes flutter {
+  50% {
+    scale: 0.46 1;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translate(5px, -14px) rotate(-19deg);
+  }
+}
+@keyframes chase {
+  0%,
+  3% {
+    transform: translateX(0) scaleX(1);
+  }
+  46%,
+  48% {
+    transform: translateX(calc(100cqw - 108px)) scaleX(1);
+  }
+  49%,
+  52% {
+    transform: translateX(calc(100cqw - 108px)) scaleX(-1);
+  }
+  95%,
+  98% {
+    transform: translateX(0) scaleX(-1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+@keyframes trot {
+  50% {
+    translate: 0 -3px;
+    rotate: 2deg;
+  }
+}
+.flap {
+  transform-origin: 50% 23px;
+  transition: transform 0.5s;
+}
+#contact:is(:hover, :focus-within) .flap {
+  transform: scaleY(-0.5);
+}
+.sleepy .cat {
+  transform-origin: bottom center;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+.sleepy span {
+  animation: dream 3.2s infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+@keyframes dream {
+  0% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(8px, -13px) rotate(16deg);
+    opacity: 0;
+  }
+}
+html[data-away] *,
+html[data-away] *::before,
+html[data-away] *::after,
+[data-visible='false'] *::before,
+[data-visible='false'] *::after,
+[data-visible='false'],
+[data-visible='false'] * {
+  animation-play-state: paused !important;
+}
+
+/* Keep the splash anchored while the koi rises and settles. */
+.koi {
+  transform-origin: 27% 90%;
+  animation: leap 4.7s cubic-bezier(0.33, 0, 0.35, 1) infinite;
+}
+@keyframes leap {
+  0%,
+  40%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  56% {
+    transform: translate(1px, -5px) rotate(3deg);
+  }
+  72% {
+    transform: translateY(1px) rotate(-2deg);
+  }
+  82% {
+    transform: translateY(-1px) rotate(0.5deg);
+  }
+}
+.mote {
+  animation: drift 5.6s ease-in-out infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: none;
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(6px, -14px);
+    opacity: 0.86;
+  }
+}
+.notebook .face {
+  transform-origin: 40px 28px;
+  animation: peek 7s ease-in-out infinite;
+}
+@keyframes peek {
+  0%,
+  68%,
+  100% {
+    transform: none;
+  }
+  76%,
+  87% {
+    transform: rotate(8deg);
+  }
+}
+.notebook .cat-eyes,
+.chase .cat-eyes {
+  transform-origin: 42px 22px;
+  animation: cat-blink 5.2s ease-in-out infinite;
+}
+@keyframes cat-blink {
+  0%,
+  95%,
+  99%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.07);
+  }
+}
+html[data-quality='balanced'] .mote:nth-child(n + 4),
+html[data-quality='low'] .mote:nth-child(n + 2),
+html[data-quality='low'] .spark {
+  display: none;
+  animation: none;
+}
+html[data-quality='low'] .paint .fall {
+  animation: light-flow 1.2s steps(36, end) infinite;
+}
+@keyframes light-flow {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+html[data-quality='low'] .paint .sway {
+  animation: light-tail 2.9s steps(87, end) infinite alternate;
+}
+@keyframes light-tail {
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+html[data-quality='low'] .paint :is(.first, .second) {
+  animation-timing-function: steps(54, end);
+}
+html[data-quality='low'] .mote {
+  animation-timing-function: steps(84, end);
+}
+html[data-quality='low'] .chase {
+  animation-timing-function: steps(195, end);
+}
+html:is([data-quality='balanced'], [data-quality='low']) .enter:hover {
+  box-shadow: none;
+}

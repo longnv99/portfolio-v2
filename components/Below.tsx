@@ -1,0 +1,178 @@
+import { person, mascot, skills, contact, milestones } from '@/lib/content'
+import calendar from '@/lib/calendar.json'
+import { Letter, Notebook, Sleepy } from './Drawings'
+import { CopyEmail } from './CopyEmail'
+import { Arrow, Github, Paw } from './Icons'
+import { Cat } from './Cat'
+
+function Crossing() {
+  return (
+    <div className="crossing" aria-hidden="true">
+      <Paw />
+      <Paw />
+      <Paw />
+    </div>
+  )
+}
+export function Below() {
+  return (
+    <>
+      <Crossing />
+      <section id="about" className="about split">
+        <div>
+          <h2>
+            Behind the{' '}
+            <span className="ink">
+              keyboard
+              <svg viewBox="0 0 190 15" aria-hidden="true">
+                <path
+                  data-draw=""
+                  pathLength="1"
+                  d="M5 10Q35 2 87 8T184 7"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+          <p>{person.bio}</p>
+          <details>
+            <summary>Who’s the real developer?</summary>
+            <p>
+              Meet Bug, my black cat and {mascot.title}. I write the code. He tests it one paw at a time.
+            </p>
+          </details>
+        </div>
+        <figure>
+          <Notebook />
+          <figcaption>{mascot.story}</figcaption>
+        </figure>
+      </section>
+      <Crossing />
+      <div className="split history">
+        <section id="experience">
+          <h2>My journey</h2>
+          <ol reversed>
+            {milestones.map(({ period, role, company, text }) => (
+              <li key={period} className="timeline-item">
+                <svg
+                  className="time-line"
+                  aria-hidden="true"
+                  viewBox="0 0 20 100"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    pathLength="1"
+                    data-draw=""
+                    d="M10 100Q16 78 10 52T10 0"
+                    stroke="var(--accent)"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                </svg>
+                <Paw />
+                <strong>{period}</strong>
+                <h3>
+                  <span>{role}</span> <span>at {company}</span>
+                </h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section id="skills">
+          <h2>Snoopy’s toolbox</h2>
+          <dl>
+            {Object.entries(skills).map(([name, tools]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>
+                  {tools.map((tool) => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+      <Crossing />
+      <section id="github">
+        <div className="section-head">
+          <h2>Bug’s Adventure</h2>
+          <a href={person.github} className="plain">
+            View GitHub <Arrow />
+          </a>
+        </div>
+        <figure>
+          <div className="trail" aria-hidden="true">
+            <div className="chase">
+              <Cat />
+              <span className="butterfly" />
+            </div>
+          </div>
+          <div
+            className="calendar"
+            role="img"
+            aria-label="Daily public GitHub contributions. Taller, darker green keys indicate more activity."
+          >
+            {Array.from({ length: 12 }, (_, i) => (
+              <span
+                aria-hidden="true"
+                key={i}
+                style={{ backgroundPosition: (i / 11) * 100 + '% center' }}
+              />
+            ))}
+          </div>
+          <figcaption>
+            GitHub contributions · Updated{' '}
+            <time dateTime={calendar.last}>
+              {new Date(calendar.last).toLocaleDateString('en-GB', {
+                dateStyle: 'medium',
+                timeZone: 'UTC',
+              })}
+            </time>
+          </figcaption>
+        </figure>
+      </section>
+      <Crossing />
+      <section id="contact" className="split">
+        <div>
+          <h2>Say hello</h2>
+          <p>{contact}</p>
+          <div className="contact-links">
+            <div data-island="email" data-email={person.email}>
+              <CopyEmail email={person.email} />
+            </div>
+            <a href={person.github} className="plain">
+              <Github /> GitHub <Arrow />
+            </a>
+          </div>
+        </div>
+        <div className="post">
+          <Letter />
+          <div className="mail-stop" data-stop="letter" />
+        </div>
+      </section>
+    </>
+  )
+}
+export function Footer() {
+  return (
+    <footer className="shell">
+      <div>
+        <Sleepy />
+        <strong>{mascot.footer}</strong>
+      </div>
+
+      <div>
+        © {new Date().getFullYear()} Snoopy{' '}
+        <a className="plain" href="#top">
+          Back to top ↑
+        </a>
+      </div>
+    </footer>
+  )
+}

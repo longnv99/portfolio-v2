@@ -1,0 +1,175 @@
+:root {
+  --safe: env(safe-area-inset-top, 0px);
+  --bar: 80px;
+  --trim: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --snap: 300ms var(--ease);
+  scroll-padding-top: 0;
+}
+html:not([data-theme]) {
+  --trim: 0px;
+}
+main,
+main :is(section[id], a, button, summary, .history),
+footer a {
+  scroll-margin-top: calc(var(--safe) + var(--bar) - var(--trim) + 12px);
+}
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 8;
+  height: calc(var(--safe) + var(--bar));
+  padding-top: var(--safe);
+  --lift: 0px;
+  pointer-events: none;
+}
+header.scrolled {
+  --lift: var(--trim);
+  height: calc(var(--safe) + var(--bar) - var(--trim));
+  margin-bottom: var(--trim);
+}
+header:before,
+.progress {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  translate: 0 calc(-1 * var(--lift));
+  transition:
+    translate var(--snap),
+    background-color var(--snap),
+    box-shadow var(--snap),
+    border-color var(--snap);
+}
+header:before {
+  height: calc(var(--bar) + var(--safe));
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+header.scrolled:before {
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  box-shadow: 0 3px 15px #0c18300a;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not([data-quality='low']) header.scrolled:before {
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(13px);
+    backdrop-filter: blur(13px);
+  }
+}
+header .bar {
+  height: var(--bar);
+  position: relative;
+  translate: 0 calc(-0.5 * var(--lift));
+  transition: translate var(--snap);
+}
+header :is(.nav-wrap, .brand) {
+  pointer-events: auto;
+}
+.progress {
+  top: calc(var(--bar) + var(--safe) - 2px);
+  background: var(--accent);
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.brand {
+  transform-origin: left center;
+  transition: transform var(--snap);
+}
+.scrolled .brand {
+  transform: scale(0.91);
+  min-height: 49px;
+}
+.brand svg g {
+  transform-origin: 24px 25px;
+}
+.brand:is(:hover, :focus-visible) svg g {
+  animation: blink 0.16s ease-in-out;
+}
+nav a {
+  position: relative;
+  width: fit-content;
+}
+nav a:hover {
+  text-decoration: none;
+}
+nav a svg {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  height: 9px;
+  overflow: visible;
+  color: var(--accent);
+}
+nav a path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--snap);
+}
+nav a[aria-current] path,
+nav a:hover path {
+  stroke-dashoffset: 0;
+}
+nav a[aria-current] {
+  color: var(--green);
+}
+.menu path {
+  transform-origin: 16px 16px;
+  transition: transform var(--snap);
+}
+.menu[aria-expanded='true'] path:first-child {
+  transform: rotate(45deg) translateY(6px);
+}
+.menu[aria-expanded='true'] path:last-child {
+  transform: rotate(-45deg) translateY(-5px);
+}
+@media (max-width: 760px) {
+  :root {
+    --bar: 64px;
+    --trim: 8px;
+  }
+  header .bar {
+    padding-inline: 6px 0;
+  }
+  nav {
+    display: block;
+    max-height: calc(100dvh - var(--bar) - var(--safe) - 15px);
+    overflow-y: auto;
+    top: calc(100% - var(--lift) * 0.5);
+    transform-origin: 90% 0;
+  }
+  html[data-theme] nav {
+    transition:
+      opacity 0.21s,
+      transform var(--snap),
+      visibility 0.22s;
+  }
+  html[data-theme] nav:not(.open) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.965);
+    pointer-events: none;
+  }
+  html:not([data-theme]) {
+    --bar: 94px;
+  }
+  html:not([data-theme]) .bar {
+    flex-direction: column;
+  }
+  nav a {
+    width: 100%;
+  }
+  nav a svg {
+    width: 72px;
+  }
+}
+@media (max-width: 350px) {
+  html:not([data-theme]) nav {
+    gap: 1em;
+  }
+}

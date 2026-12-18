@@ -1,0 +1,14 @@
+PORTFOLIO V2  /  SNOOPY & BUG
+
+Mở thư mục portfolio-v2 trong VS Code. Thư mục đúng có PROMPT.md và thư mục design nằm cạnh nhau. Nếu bạn đã có một thư mục dự án trống, hãy chép nội dung vào đó, tránh tạo hai cấp portfolio-v2 lồng nhau.
+
+Dán đoạn sau vào Codex tại thư mục gốc của dự án.
+
+Đọc toàn bộ PROMPT.md, mở trực quan hai ảnh trong design/references và đọc design/content.seed.json. Hãy triển khai Portfolio V2 ngay trong thư mục hiện tại theo brief, từ khởi tạo đến chạy thử, tự sửa và kiểm tra bản production. Ưu tiên độ giống hai mẫu, chuyển động của Bug và hiệu năng mobile. Tiếp tục qua các giai đoạn mà không chờ duyệt giữa chừng. Không sửa project cũ, không push, không deploy. Cuối cùng cho tôi URL local, ảnh kiểm chứng và kết quả đo thực tế.
+
+Nếu cần tiếp tục ở phiên Codex khác, dán đoạn sau.
+
+Đọc PROMPT.md, hai ảnh mẫu và docs/PROGRESS.md nếu có. Kiểm tra trạng thái thật của source và phần đang làm dở, tiếp tục từ đó cho đến khi hoàn tất các tiêu chí còn thiếu. Giữ thay đổi của tôi. Chỉ chạy lại những bài kiểm tra liên quan trong vòng lặp sửa lỗi và xác minh tổng thể ở cuối.
+
+
+Cập nhật cho phiên tiếp theo. Đọc mục 8–10 trong PROMPT.md và docs/MOTION.md. Chuyển động và Mini Bug luôn hoạt động, độc lập với thiết lập giảm chuyển động. Không thêm lại tùy chọn tắt.
